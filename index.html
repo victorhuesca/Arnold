@@ -63,6 +63,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   </div>
   <button class="go" id="goToday">Jetzt trainieren<small>15 Aufgaben aus allen Themen, Niveau B2 bis C2 im Wechsel</small></button>
   <button class="go hfgo" id="goHF">Mix freihändig<small>Nur mit der Stimme: hören, antworten, korrigiert werden – ohne auf den Bildschirm zu schauen</small></button>
+  <button id="goMic" style="color:#fff;text-decoration:underline;padding:12px 4px 0;min-height:44px;font-size:14px">Mikrofon testen – sehen, was die Spracherkennung versteht</button>
 </div></header>
 
 <style>
@@ -315,7 +316,43 @@ das|Tragwerk|Tragwerke|Gesamtheit aller tragenden Bauteile eines Gebäudes||C1
 ~|Bitte beheben Sie die Mängel bis Freitag.|Sie fordern eine Firma auf, Fehler bis Ende der Woche zu reparieren.|B2
 ~|Der Estrich muss noch trocknen.|Sie erklären, warum der Bodenleger noch nicht anfangen kann.|B2
 ~|Die Bewilligung wurde unter Auflagen erteilt.|Die Behörde erlaubt das Projekt, aber nur mit Bedingungen.|C1
-~|Die Anrainer haben fristgerecht Einwendungen erhoben.|Die Nachbarn haben sich rechtzeitig formell gegen das Projekt gewehrt.|C2`},
+~|Die Anrainer haben fristgerecht Einwendungen erhoben.|Die Nachbarn haben sich rechtzeitig formell gegen das Projekt gewehrt.|C2
+die|Bodenplatte|Bodenplatten|tragende Platte aus Beton unter dem Gebäude||B2
+die|Bewehrung|Bewehrungen|Stahleinlagen im Beton, die Zugkräfte aufnehmen||C1
+die|Schalung|Schalungen|Form, in die frischer Beton gegossen wird||C1
+der|Dachstuhl|Dachstühle|tragende Holzkonstruktion eines geneigten Daches||B2
+die|Abdichtung|Abdichtungen|Schicht, die ein Bauteil vor Wasser schützt||B2
+der|Putz||Schicht aus Mörtel auf Wänden und Decken||B2
+der|Mörtel|Mörtel|Gemisch aus Bindemittel, Sand und Wasser zum Mauern oder Verputzen||B2
+das|Flachdach|Flachdächer|Dach mit sehr geringer Neigung||B2
+das|Satteldach|Satteldächer|Dach mit zwei geneigten Flächen, die sich am First treffen||B2
+der|First|Firste|oberste waagrechte Kante eines geneigten Daches||C1
+die|Attika|Attiken|erhöhter Wandabschluss über dem Rand eines Flachdachs||C2
+die|Dachrinne|Dachrinnen|Rinne am Dachrand, die das Regenwasser sammelt||B2
+das|Fallrohr|Fallrohre|senkrechtes Rohr, das das Regenwasser von der Dachrinne ableitet||C1
+die|Tiefgarage|Tiefgaragen|Garage unter der Erde||B2
+der|Rohbau|Rohbauten|Gebäude mit tragender Konstruktion, aber noch ohne Ausbau||B2
+der|Innenausbau||alle Arbeiten im Inneren nach dem Rohbau||B2
+die|Dehnfuge|Dehnfugen|Fuge, die Bewegungen von Bauteilen bei Temperaturänderungen ermöglicht||C1
+das|Fertigteil|Fertigteile|Bauteil, das im Werk vorgefertigt und auf der Baustelle montiert wird||C1
+der|Holzbau||Bauweise, bei der die tragende Konstruktion aus Holz besteht||B2
+das|Brettsperrholz||massives Holz aus kreuzweise verleimten Brettlagen|Abkürzung: BSP, international CLT|C2
+die|Bauphysik||Lehre von Wärme, Feuchte, Schall und Licht in Gebäuden||C1
+der|Energieausweis|Energieausweise|Dokument, das den Energiebedarf eines Gebäudes angibt||B2
+die|Photovoltaikanlage|Photovoltaikanlagen|Anlage, die Sonnenlicht in Strom umwandelt|kurz: PV-Anlage|B2
+die|Fernwärme||Heizwärme, die über Leitungen von einem zentralen Werk kommt||B2
+die|Baustelleneinrichtung|Baustelleneinrichtungen|Container, Zäune, Kran und Lagerflächen auf der Baustelle||C1
+die|Bauzeit|Bauzeiten|Zeitraum vom Baubeginn bis zur Fertigstellung||B2
+die|Fertigstellung|Fertigstellungen|Abschluss der Bauarbeiten||B2
+die|Schlussrechnung|Schlussrechnungen|letzte Rechnung einer Firma nach Abschluss der Arbeiten||C1
+der|Haftrücklass|Haftrücklässe|Teil der Rechnung, der als Sicherheit für spätere Mängel einbehalten wird|AT|C2
+die|Bauordnung|Bauordnungen|Landesgesetz mit den Regeln für das Bauen||C1
+die|OIB-Richtlinie|OIB-Richtlinien|österreichische bautechnische Vorschrift, z. B. zu Brandschutz oder Energieeinsparung|AT|C2
+~|Der Kran wird nächste Woche abgebaut.|Sie informieren, wann eine große Maschine die Baustelle verlässt.|B2
+~|Wir liegen zwei Wochen hinter dem Bauzeitplan.|Sie berichten, dass die Arbeiten verspätet sind.|B2
+~|Die Bewehrung muss vor dem Betonieren abgenommen werden.|Sie erklären, was vor dem Betonieren geprüft werden muss.|C1
+~|Die Schlussrechnung wird erst nach Behebung aller Mängel freigegeben.|Sie erklären, wann die letzte Rechnung bezahlt wird.|C1
+~|Laut Brandschutzkonzept ist hier ein zweiter Fluchtweg erforderlich.|Sie begründen eine Anforderung an die Sicherheit des Gebäudes.|C2`},
 
 {k:'inn',t:'Innenraumgestaltung',p:'Raumkonzept, Möblierung, Materialien, Licht und Akustik',d:`
 das|Raumkonzept|Raumkonzepte|Grundidee, wie Räume aufgeteilt, gestaltet und genutzt werden||B2
@@ -367,7 +404,29 @@ der|Vorhang|Vorhänge|Stoff, der vor dem Fenster hängt||B2
 ~|Die Einbaustrahler sorgen für eine gleichmäßige Grundbeleuchtung.|Sie erklären die Wirkung der Deckenlampen.|C1
 ~|Hier könnten wir mit einer Akzentwand Spannung erzeugen.|Sie schlagen vor, eine Wand anders zu gestalten.|C1
 ~|Das Eichenparkett harmoniert gut mit den matten Oberflächen der Küchenfronten.|Sie erklären, warum zwei Materialien zusammenpassen.|C2
-~|Um den Nachhall zu verringern, schlagen wir Akustikpaneele an der Decke vor.|Der Raum hallt stark; Sie schlagen eine Lösung vor.|C2`},
+~|Um den Nachhall zu verringern, schlagen wir Akustikpaneele an der Decke vor.|Der Raum hallt stark; Sie schlagen eine Lösung vor.|C2
+die|Küchenfront|Küchenfronten|sichtbare Vorderseite der Küchenschränke||B2
+der|Dunstabzug|Dunstabzüge|Gerät über dem Herd, das Dampf und Gerüche absaugt||B2
+die|Wandverkleidung|Wandverkleidungen|Material, mit dem eine Wand bedeckt wird, z. B. Holz||C1
+das|Feinsteinzeug||sehr dichte, robuste Keramik für Fliesen||C1
+der|Naturstein|Natursteine|Stein aus der Natur, z. B. Marmor oder Granit||B2
+das|Furnier|Furniere|dünne Holzschicht auf einer Trägerplatte||C1
+der|Sichtbeton||Beton, dessen Oberfläche sichtbar bleibt und gestalterisch wirkt||C1
+der|Dimmer|Dimmer|Schalter, mit dem man die Helligkeit regelt||B2
+die|Steckdose|Steckdosen|Anschluss in der Wand für elektrische Geräte||B2
+der|Lichtschalter|Lichtschalter|Schalter, mit dem man das Licht ein- und ausschaltet||B2
+die|Fußbodenheizung|Fußbodenheizungen|Heizung, deren Rohre im Boden liegen||B2
+der|Heizkörper|Heizkörper|Gerät an der Wand, das Wärme abgibt|AT auch: der Radiator|B2
+die|Raumwirkung||Eindruck, den ein Raum auf Menschen macht||C1
+die|Zonierung|Zonierungen|Gliederung eines Raumes in Bereiche mit unterschiedlicher Nutzung||C2
+der|Raumteiler|Raumteiler|Möbel oder Element, das einen Raum optisch trennt||B2
+die|Duschtasse|Duschtassen|flache Wanne am Boden der Dusche|AT; in Deutschland: die Duschwanne|B2
+der|Waschtisch|Waschtische|Waschbecken mit Ablagefläche, oft mit Unterschrank||B2
+die|Armatur|Armaturen|Wasserhahn mit Mischventil||C1
+~|Ich würde die Küchenfronten in Eiche furniert ausführen.|Sie schlagen ein Material für die Küche vor.|C1
+~|Mit einem Dimmer können Sie die Stimmung im Raum anpassen.|Sie erklären den Nutzen eines Lichtschalters mit Regler.|B2
+~|Eine bodengleiche Dusche ist barrierefrei und wirkt großzügiger.|Sie empfehlen eine Dusche ohne Stufe.|B2
+~|Die Zonierung trennt den Essbereich klar vom Wohnbereich, ohne dass wir Wände brauchen.|Sie erklären, wie man Bereiche in einem offenen Raum gliedert.|C2`},
 
 {k:'kun',t:'Kundengespräche',p:'Erstgespräch, Umbau, Wohnungsgrundriss, Kosten und Konflikte',d:`
 der|Kunde|Kunden|Person, die eine Leistung beauftragt und bezahlt|n-Deklination: den, dem, des Kunden|B2
@@ -414,7 +473,25 @@ die|Referenz|Referenzen|frühere Projekte, die man neuen Kunden zeigt||B2
 ~|Für den Umbau brauchen wir die Zustimmung der Eigentümergemeinschaft.|Sie erklären, wer dem Umbau zustimmen muss.|C1
 ~|Wäre ein Kompromiss für Sie denkbar: offene Küche, aber mit Schiebetür?|Sie schlagen eine Lösung zwischen zwei Wünschen vor.|C1
 ~|Wenn wir das Bad verlegen, müssen wir den Steigstrang berücksichtigen.|Der Kunde möchte das Bad an einen anderen Ort verlegen.|C2
-~|Lassen Sie mich das kurz klarstellen, damit kein Missverständnis entsteht.|Sie merken, dass der Kunde etwas falsch verstanden hat.|C2`},
+~|Lassen Sie mich das kurz klarstellen, damit kein Missverständnis entsteht.|Sie merken, dass der Kunde etwas falsch verstanden hat.|C2
+die|Besichtigung|Besichtigungen|Termin, bei dem man eine Wohnung oder Baustelle ansieht||B2
+der|Auftraggeber|Auftraggeber|Person oder Firma, die einen Auftrag erteilt||B2
+der|Architektenvertrag|Architektenverträge|Vertrag zwischen Architekt und Bauherr über die Planungsleistungen||C1
+die|Leistungsphase|Leistungsphasen|Abschnitt der Architektenleistung, z. B. Entwurf oder Einreichung||C1
+die|Kostenobergrenze|Kostenobergrenzen|Betrag, den die Baukosten nicht überschreiten dürfen||C1
+der|Sonderwunsch|Sonderwünsche|zusätzlicher Wunsch des Käufers, der vom Standard abweicht||C1
+der|Standard|Standards|vereinbarte Ausstattung ohne Extras||B2
+die|Ausstattung|Ausstattungen|Materialien, Geräte und Oberflächen einer Wohnung||B2
+die|Rücksprache|Rücksprachen|kurzes Gespräch, um etwas abzuklären||C1
+die|Rückmeldung|Rückmeldungen|Antwort oder Meinung zu einem Vorschlag||B2
+die|Abstimmung|Abstimmungen|Klärung und Einigung mit allen Beteiligten||C1
+der|Nachweis|Nachweise|Dokument, das etwas belegt, z. B. für die Behörde||C1
+~|Ich brauche Ihre Entscheidung bis Freitag, damit wir den Termin halten können.|Sie bitten den Kunden um eine rasche Entscheidung.|B2
+~|Ich schicke Ihnen bis morgen eine Kostenschätzung für beide Varianten.|Sie versprechen dem Kunden eine Berechnung.|B2
+~|Diese Änderung liegt außerhalb des vereinbarten Leistungsumfangs.|Der Kunde will mehr, als vertraglich vereinbart ist.|C1
+~|Sonderwünsche müssen wir gesondert abrechnen.|Sie erklären, dass Extras zusätzlich kosten.|C1
+~|Verstehe ich Sie richtig, dass Ihnen vor allem mehr Stauraum wichtig ist?|Sie vergewissern sich, ob Sie den Kunden richtig verstanden haben.|C1
+~|Wir sollten diese Entscheidung nicht übereilen, sondern die Folgekosten mitbedenken.|Sie raten dem Kunden, langfristig zu denken.|C2`},
 
 
 {k:'job',t:'Büro & Kommunikation',p:'Mails, Telefon und Besprechungen – vom Alltag bis zum Amtsdeutsch',d:`
@@ -445,7 +522,17 @@ die|Referenz|Referenzen|frühere Projekte, die man neuen Kunden zeigt||B2
 ~|Das liegt außerhalb unseres Einflussbereichs.|Sie erklären, dass Sie ein Problem nicht beeinflussen können.|C1
 ~|Ich gebe zu bedenken, dass sich dadurch die Kosten erhöhen.|Sie weisen vorsichtig auf ein Risiko hin.|C2
 ~|Wir behalten uns vor, die Pönale in Rechnung zu stellen.|Sie kündigen einer Firma formell eine mögliche Vertragsstrafe an.|C2
-~|Ich ersuche Sie, die Unterlagen bis 15. März nachzureichen.|Sie verlangen im Behördenstil fehlende Dokumente.|C2`},
+~|Ich ersuche Sie, die Unterlagen bis 15. März nachzureichen.|Sie verlangen im Behördenstil fehlende Dokumente.|C2
+~|Ich bin morgen ganztägig auf der Baustelle, bitte schreiben Sie mir eine Mail.|Sie sind nicht erreichbar und bieten eine Alternative an.|B2
+~|Können wir die Besprechung auf eine halbe Stunde begrenzen?|Sie möchten eine kurze Sitzung.|B2
+~|Ich leite Ihre Anfrage an die zuständige Kollegin weiter.|Jemand fragt etwas, wofür Sie nicht zuständig sind.|B2
+~|Wie ist der aktuelle Stand?|Sie fragen nach dem Fortschritt einer Aufgabe.|B2
+~|Entschuldigen Sie die späte Rückmeldung.|Sie antworten verspätet auf eine Mail.|B2
+~|Ich bin ab Montag auf Urlaub; in dringenden Fällen wenden Sie sich bitte an Herrn Gruber.|Sie schreiben eine Abwesenheitsnotiz.|B2
+~|Ich hätte gern bis Ende der Woche eine verbindliche Zusage.|Sie verlangen eine feste Antwort.|C1
+~|Das nehme ich gern mit und melde mich dazu.|Sie können eine Frage nicht sofort beantworten.|C1
+~|Anbei übermittle ich Ihnen das Protokoll mit der Bitte um Kenntnisnahme.|Sie schicken formell ein Protokoll zur Information.|C1
+~|Sollten bis Freitag keine Einwände eingehen, gilt das Protokoll als genehmigt.|Sie setzen formell eine Frist für Korrekturen am Protokoll.|C2`},
 
 {k:'all',t:'Alltag & Einkaufen',p:'Supermarkt, Geschäfte, Wohnung – mit österreichischen Wörtern',d:`
 die|Kassa|Kassen|Ort im Geschäft, an dem man bezahlt|AT; in Deutschland: die Kasse|B2
@@ -479,7 +566,22 @@ die|Eigentumswohnung|Eigentumswohnungen|Wohnung, die man gekauft hat und die ein
 ~|Kann ich das umtauschen?|Sie möchten ein Geschenk gegen etwas anderes tauschen.|B2
 ~|Darf's sonst noch was sein?|Die Verkäuferin fragt, ob Sie noch etwas möchten.|B2
 ~|Stimmt so.|Sie geben im Café Trinkgeld und wollen kein Wechselgeld.|B2
-~|Ich möchte diesen Artikel reklamieren, er war bereits beim Kauf beschädigt.|Sie beschweren sich formell über eine kaputte Ware.|C1`},
+~|Ich möchte diesen Artikel reklamieren, er war bereits beim Kauf beschädigt.|Sie beschweren sich formell über eine kaputte Ware.|C1
+der|Wasserkocher|Wasserkocher|Gerät, mit dem man Wasser erhitzt||B2
+der|Fahrschein|Fahrscheine|Ticket für Bus, Straßenbahn oder U-Bahn||B2
+die|Jahreskarte|Jahreskarten|Fahrschein, der ein ganzes Jahr lang gilt||B2
+die|Mülltrennung||Sortieren des Abfalls nach Papier, Plastik, Glas und Restmüll||B2
+der|Restmüll||Abfall, der nicht wiederverwertet werden kann||B2
+die|Betriebskosten||Kosten für Hausbetreuung, Müll, Wasser und Versicherung eines Hauses|nur im Plural|C1
+der|Mietvertrag|Mietverträge|Vertrag zwischen Mieter und Vermieter||B2
+der|Vermieter|Vermieter|Person, die eine Wohnung vermietet||B2
+der|Erlagschein|Erlagscheine|Formular für eine Überweisung|AT; in Deutschland: der Überweisungsträger|C1
+die|Ordination|Ordinationen|Praxis eines Arztes|AT; in Deutschland: die Praxis|C1
+das|Spital|Spitäler|Krankenhaus|AT, Schweiz|B2
+~|Könnten Sie mir das bitte als Geschenk einpacken?|Sie kaufen ein Geschenk.|B2
+~|Ich hätte gern einen Termin für nächste Woche.|Sie rufen in einer Ordination an.|B2
+~|Die Heizung in meiner Wohnung funktioniert seit gestern nicht.|Sie melden einen Schaden bei der Hausverwaltung.|B2
+~|Laut Mietvertrag ist die Hausverwaltung für diese Reparatur zuständig.|Sie argumentieren, wer für einen Schaden aufkommen muss.|C1`},
 
 {k:'pol',t:'Politik & Verwaltung',p:'Nachrichten, Ämter, das politische System Österreichs',d:`
 die|Regierung|Regierungen|Gruppe von Personen, die einen Staat leitet||B2
@@ -515,7 +617,18 @@ die|Novelle|Novellen|Änderung eines bestehenden Gesetzes||C2
 ~|Die Regierung hat ein neues Gesetz beschlossen.|Sie berichten, dass eine neue Regel gilt.|B2
 ~|Ich muss beim Amt einen Antrag stellen.|Sie brauchen eine Erlaubnis von einer Behörde.|B2
 ~|Laut Umfrage liegt die Partei vorne.|Sie berichten, was eine Befragung über die Wahl zeigt.|B2
-~|Die Novelle tritt mit 1. Jänner in Kraft.|Sie erklären, ab wann ein geändertes Gesetz gilt.|C2`},
+~|Die Novelle tritt mit 1. Jänner in Kraft.|Sie erklären, ab wann ein geändertes Gesetz gilt.|C2
+das|Ministerium|Ministerien|oberste Behörde für einen bestimmten Bereich, z. B. Bildung||B2
+der|Minister|Minister|Leiter eines Ministeriums||B2
+der|Bundespräsident|Bundespräsidenten|Staatsoberhaupt Österreichs|n-Deklination: den, dem, des Bundespräsidenten|B2
+der|Gemeinderat|Gemeinderäte|gewähltes Gremium, das in der Gemeinde entscheidet||B2
+der|Landtag|Landtage|Parlament eines Bundeslandes||C1
+die|Bürgerbeteiligung|Bürgerbeteiligungen|Einbeziehung der Bevölkerung in Entscheidungen, z. B. bei Bauprojekten||C1
+die|Förderung|Förderungen|Geld vom Staat für einen bestimmten Zweck, z. B. für Sanierungen||B2
+der|Haushalt|Haushalte|Plan der Einnahmen und Ausgaben eines Staates oder einer Gemeinde|AT auch: das Budget|C1
+die|Raumordnung||Planung, wie die Flächen eines Landes genutzt werden||C2
+~|Die Gemeinde fördert die Sanierung mit bis zu zwanzig Prozent.|Sie berichten über eine finanzielle Unterstützung.|B2
+~|Gegen den Bescheid kann innerhalb der Frist Beschwerde erhoben werden.|Sie erklären, wie man sich gegen eine Behördenentscheidung wehrt.|C2`},
 
 {k:'gra',t:'Grammatik',p:'Fälle, Satzbau, Endungen, Konjunktiv, Partizipien',d:`
 ?|Ich fahre mit ___ Auto zur Baustelle.|dem;den;das|„mit“ verlangt immer den Dativ.|B2
@@ -558,7 +671,19 @@ die|Novelle|Novellen|Änderung eines bestehenden Gesetzes||C2
 ?|Die bis Freitag ___ Pläne liegen noch nicht vor.|zu prüfenden;prüfenden;geprüft zu|Gerundiv: zu + Partizip I = Pläne, die geprüft werden müssen.|C2
 ?|Es bedarf ___ Zustimmung aller Eigentümer.|der;die;den|„bedürfen“ verlangt den Genitiv.|C2
 ?|Dem Gutachten ___ ist das Tragwerk ausreichend dimensioniert.|zufolge;wegen;trotz|„zufolge“ steht nach dem Nomen und verlangt den Dativ.|C2
-?|Ungeachtet ___ Einwände wurde das Projekt bewilligt.|der;den;die|„ungeachtet“ + Genitiv.|C2`},
+?|Ungeachtet ___ Einwände wurde das Projekt bewilligt.|der;den;die|„ungeachtet“ + Genitiv.|C2
+?|Der Antrag wurde abgelehnt, ___ die Unterlagen unvollständig waren.|da;denn;deshalb|„da“ leitet einen Nebensatz mit Grund ein; das Verb steht am Ende.|C1
+?|___ die Pläne fertig sind, können wir einreichen.|Sobald;Seit;Bis|„sobald“: in dem Moment, in dem.|C1
+?|Er hat die Arbeit erledigt, ___ ein Wort zu sagen.|ohne;statt;um|ohne … zu + Infinitiv.|C1
+?|Wir müssen früher anfangen, ___ die Frist einzuhalten.|um;damit;ohne|um … zu + Infinitiv: Ziel bei gleichem Subjekt.|B2
+?|Ich schicke dir die Pläne, ___ du sie prüfen kannst.|damit;um;dass|„damit“: Ziel bei anderem Subjekt.|B2
+?|Das ist der Kollege, ___ ich die Unterlagen gegeben habe.|dem;den;der|„geben“ + Dativ der Person: dem.|B2
+?|Die Wohnung, in ___ wir wohnen, ist hell.|der;die;dem|„in“ + Dativ (wo?), feminin: der.|B2
+?|Der Polier, mit ___ ich gesprochen habe, war sehr hilfsbereit.|dem;den;der|„mit“ + Dativ, maskulin: dem.|B2
+?|Die Pläne sollen bis morgen fertiggestellt ___.|werden;sein;haben|Passiv mit Modalverb: Partizip II + werden.|C1
+?|Die Besprechung hätte nicht so lange dauern ___.|müssen;gemusst;zu müssen|Modalverb im Perfekt mit Infinitiv: doppelter Infinitiv.|C2
+?|Kaum ___ wir angekommen, begann es zu regnen.|waren;sind;hatten|Nach „kaum“ mit Inversion: Plusquamperfekt; ankommen bildet es mit sein.|C2
+?|Angesichts ___ steigenden Kosten wurde das Projekt verkleinert.|der;den;die|„angesichts“ + Genitiv Plural: der.|C2`},
 
 {k:'verb',t:'Präzise Verben',p:'Das treffende Verb statt eines ungefähren – bis zu Funktionsverbgefügen',d:`
 ?|Wir ___ die Pläne bei der Baubehörde ein.|reichen;geben;schicken|Pläne einreichen: offiziell zur Prüfung vorlegen.|B2
@@ -595,7 +720,18 @@ die|Novelle|Novellen|Änderung eines bestehenden Gesetzes||C2
 ?|Wir sollten die Frist nicht außer Acht ___.|lassen;nehmen;stellen|außer Acht lassen: nicht beachten.|C2
 ?|Die Firma hat gegen den Bescheid Einspruch ___.|erhoben;gemacht;gestellt|Einspruch erheben.|C2
 ?|Die Arbeiten werden bald zum Abschluss ___.|kommen;gehen;stehen|zum Abschluss kommen: fertig werden.|C2
-?|Wir möchten Ihre Hilfe nicht über Gebühr in Anspruch ___.|nehmen;ziehen;stellen|in Anspruch nehmen: benutzen, beanspruchen.|C2`},
+?|Wir möchten Ihre Hilfe nicht über Gebühr in Anspruch ___.|nehmen;ziehen;stellen|in Anspruch nehmen: benutzen, beanspruchen.|C2
+?|Die Firma hat die Arbeiten fristgerecht ___.|ausgeführt;gemacht;getan|Bauleistungen ausführen.|B2
+?|Bitte ___ Sie den Plan vor der Weitergabe.|prüfen;schauen;sehen|einen Plan prüfen: kontrollieren.|B2
+?|Wir ___ die Kosten auf rund 500.000 Euro.|schätzen;rechnen;glauben|Kosten schätzen.|B2
+?|Der Entwurf hat die Jury ___.|überzeugt;gewonnen;gefallen|jemanden überzeugen; „gefallen“ verlangt den Dativ.|B2
+?|Die Planung muss mit dem Statiker ___ werden.|abgestimmt;gestimmt;bestimmt|etwas abstimmen: koordinieren und sich einigen.|C1
+?|Die Firma ___ auf ihrem Nachtrag.|beharrt;bleibt;hält|beharren auf: hartnäckig verlangen.|C1
+?|Wir müssen die Kosten im Auge ___.|behalten;haben;halten|etwas im Auge behalten: aufmerksam beobachten.|C1
+?|Die Arbeiten wurden wegen Frost ___.|eingestellt;abgestellt;ausgestellt|Arbeiten einstellen: unterbrechen.|C1
+?|Wir ___ Ihnen den Auftrag gern.|erteilen;stellen;machen|einen Auftrag erteilen.|C1
+?|Das neue Gesetz ___ alle Neubauten.|betrifft;trifft;bezieht|betreffen: für etwas gelten.|C1
+?|Die geplanten Kosten wurden deutlich ___.|überschritten;übergegangen;überholt|Kosten überschreiten.|C1`},
 
 {k:'prae',t:'Präpositionen',p:'Feste Verbindungen mit Präpositionen',d:`
 ?|Wir sind ___ das Projekt verantwortlich.|für;über;von|verantwortlich für + Akkusativ.|B2
@@ -628,7 +764,16 @@ die|Novelle|Novellen|Änderung eines bestehenden Gesetzes||C2
 ?|Er hat sich ___ die Einhaltung der Vorschriften eingesetzt.|für;um;auf|sich einsetzen für.|C1
 ?|Wir distanzieren uns ___ dieser Aussage.|von;aus;gegen|sich distanzieren von.|C2
 ?|Das Bauvorhaben steht ___ Widerspruch zum Bebauungsplan.|im;in;zum|im Widerspruch stehen zu.|C2
-?|Die Planung erfolgte ___ Abstimmung mit dem Denkmalamt.|in;mit;unter|in Abstimmung mit: gemeinsam abgestimmt.|C2`},
+?|Die Planung erfolgte ___ Abstimmung mit dem Denkmalamt.|in;mit;unter|in Abstimmung mit: gemeinsam abgestimmt.|C2
+?|Ich habe mich ___ die Stelle als Projektleiter beworben.|um;für;auf|sich bewerben um.|B2
+?|Wir haben uns ___ die Holzfassade entschieden.|für;zu;auf|sich entscheiden für.|B2
+?|Der Bauherr fragt ___ den Kosten.|nach;von;über|fragen nach + Dativ.|B2
+?|Ich kümmere mich ___ die Bestellung.|um;für;über|sich kümmern um.|B2
+?|Wir sind ___ einer schnellen Lösung interessiert.|an;für;auf|interessiert an + Dativ.|B2
+?|Wir leiden ___ der Hitze im Büro.|unter;an;von|leiden unter: unter äußeren Umständen.|C1
+?|Er ist ___ seine Genauigkeit bekannt.|für;über;durch|bekannt für.|C1
+?|Das Projekt ist ___ Verzug.|im;in;mit|im Verzug sein: verspätet sein.|C1
+?|Die Kosten stehen in keinem Verhältnis ___ dem Nutzen.|zu;mit;für|in einem Verhältnis zu etwas stehen.|C2`},
 
 {k:'feh',t:'Typische Fehler',p:'Häufige Fehler in Satzbau, Verben, Fällen und Präpositionen',d:`
 !|Ich bin 42 Jahre alt.|Ich habe 42 Jahre.|Das Alter drückt man mit „sein … Jahre alt“ aus.|B2
@@ -652,7 +797,15 @@ die|Novelle|Novellen|Änderung eines bestehenden Gesetzes||C2
 !|Je länger wir warten, desto teurer wird es.|Je länger wir warten, desto teurer es wird.|Nach „desto“ + Komparativ steht das Verb an zweiter Stelle.|C1
 !|Er sagte, dass er krank sei.|Er sagte, dass er sei krank.|Im dass-Satz steht das Verb am Ende, auch im Konjunktiv I.|C1
 !|Dem Bauherrn zufolge ist der Termin fix.|Zufolge des Bauherrn ist der Termin fix.|„zufolge“ steht nach dem Nomen und verlangt den Dativ.|C2
-!|Ungeachtet der Einwände wurde das Projekt bewilligt.|Ungeachtet den Einwänden wurde das Projekt bewilligt.|„ungeachtet“ verlangt den Genitiv.|C2`}];
+!|Ungeachtet der Einwände wurde das Projekt bewilligt.|Ungeachtet den Einwänden wurde das Projekt bewilligt.|„ungeachtet“ verlangt den Genitiv.|C2
+!|Ich freue mich auf das Wochenende.|Ich freue mich für das Wochenende.|Etwas Kommendes: sich freuen auf.|B2
+!|Ich habe Hunger.|Ich bin Hunger.|Hunger, Durst und Angst: haben.|B2
+!|Das hängt vom Wetter ab.|Das hängt ab vom Wetter.|Das Präfix des trennbaren Verbs steht am Satzende.|B2
+!|Seit wann arbeitest du hier?|Seit wann du arbeitest hier?|In der W-Frage steht das Verb an zweiter Stelle.|B2
+!|Das ist mir egal.|Ich bin egal.|Bewertung mit Dativ: mir ist egal.|B2
+!|Er hat erzählt, dass er umgezogen ist.|Er hat erzählt, dass er ist umgezogen.|Im dass-Satz steht das ganze Verb am Ende.|B2
+!|Wir haben uns gestern getroffen.|Wir haben gestern uns getroffen.|Das Reflexivpronomen steht möglichst weit vorne im Mittelfeld.|C1
+!|Ich kenne mich mit Revit gut aus.|Ich kenne gut Revit.|sich auskennen mit: Erfahrung mit etwas haben.|C1`}];
 
 /* Hörverstehen: zwei Texte pro Thema, Niveau B2 und C1/C2 */
 const HOER={
@@ -1068,8 +1221,22 @@ document.addEventListener('keydown',ev=>{if(!S)return;if(ev.key==='Escape')stop(
 
 /* ================= Mix freihändig ================= */
 let HFLANG='de-DE';try{HFLANG=localStorage.getItem('dt-de-lang')||'de-DE'}catch(e){}
-const HF={alts:[],on:false,paused:false,rate:1,sink:null,cancel:null,wake:null,n:0,ok:0,tot:0};
+const HF={sess:0,alts:[],on:false,paused:false,rate:1,sink:null,cancel:null,wake:null,n:0,ok:0,tot:0};
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* Signalton: hoch = Aufnahme beginnt, tief = Aufnahme endet */
+let AC=null;function audioInit(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function beep(f,ms,vol){try{audioInit();if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+ms/1000);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+ms/1000+.03)}catch(e){}}
+const beepStart=()=>{beep(880,110);setTimeout(()=>beep(1320,120),120)},beepEnd=()=>beep(520,160,.14);
+/* Kölner Phonetik: vergleicht Wörter nach ihrem Klang im Deutschen */
+function koeln(w){w=String(w).toUpperCase().replace(/Ä/g,'A').replace(/Ö/g,'O').replace(/Ü/g,'U').replace(/ß/g,'S').replace(/AE/g,'A').replace(/OE/g,'O').replace(/UE/g,'U').replace(/[^A-Z]/g,'');let c='';
+ for(let i=0;i<w.length;i++){const x=w[i],p=w[i-1]||'',n=w[i+1]||'';let k='';
+  if('AEIJOUY'.includes(x))k='0';else if(x==='H')k='';else if(x==='B')k='1';else if(x==='P')k=n==='H'?'3':'1';
+  else if(x==='D'||x==='T')k='CSZ'.includes(n)&&n?'8':'2';else if('FVW'.includes(x))k='3';else if('GKQ'.includes(x))k='4';
+  else if(x==='C'){if(i===0)k='AHKLOQRUX'.includes(n)&&n?'4':'8';else k=('AHKOQUX'.includes(n)&&n&&!'SZ'.includes(p))?'4':'8'}
+  else if(x==='X')k='CKQ'.includes(p)&&p?'8':'48';else if(x==='L')k='5';else if(x==='M'||x==='N')k='6';else if(x==='R')k='7';else if(x==='S'||x==='Z')k='8';c+=k}
+ let o='';for(const ch of c)if(ch!==o[o.length-1])o+=ch;if(!o)return'';return o[0]+o.slice(1).replace(/0/g,'')}
+const phon=s=>String(s||'').split(/\s+/).filter(Boolean).map(koeln).join('');
+const phSim=(a,b)=>{if(!a||!b)return 0;return 1-lev(a,b)/Math.max(a.length,b.length)};
 const hfMode=()=>window.claude?(DIC?'tap':null):(SRC?'free':null);
 function hfShow(id,html){const el=$(id);if(el)el.innerHTML=html}
 function hfStatus(s,cls){const el=$('hfSt');if(el){el.textContent=s;el.className='hfst '+(cls||'')}}
@@ -1078,18 +1245,18 @@ function hfHeard(t){const el=$('hfHd');if(el)el.textContent=t?'Verstanden: „'+
 
 /* --- Sprechen mit Warten bis zum Ende --- */
 function sentences(t){return String(t).replace(/_{2,}/g,' … ').match(/[^.!?:]+[.!?:]*\s*/g)||[t]}
-async function say(t,rate){if(!HF.on||HF.paused)return;rate=(rate||1)*HF.rate;hfStatus('Ich spreche …','spk');hfText(t);
+async function say(t,rate){if(!HF.on||HF.paused)return;t=String(t).replace(/z\. ?B\./g,'zum Beispiel').replace(/u\. ?a\./g,'unter anderem');rate=(rate||1)*HF.rate;hfStatus('Ich spreche …','spk');hfText(t);
  if(TT){try{await TT.speak(t,{language:'de',rate})}catch(e){if(e&&e.code==='not_granted')TT=null;else return}return}
  if(!NATIVE)return;
  for(const s of sentences(t)){if(!HF.on||HF.paused)return;await new Promise(r=>{try{const u=new SpeechSynthesisUtterance(s);u.lang=VOICE?VOICE.lang:'de-DE';if(VOICE)u.voice=VOICE;u.rate=.95*rate;let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,s.length*110/rate+4000);synth.speak(u)}catch(e){r()}})}}
 
 /* --- Zuhören --- */
 async function listen(o={}){const silence=Math.max(2200,Math.round((o.silence||1400)*1.6)),max=(o.max||15000)+5000,noSpeech=Math.max(11000,o.noSpeech||0),long=(o.silence||0)>=3000;if(!HF.on)return'';
- await new Promise(r=>setTimeout(r,350));if(!HF.on)return'';HF.alts=[];
+ await new Promise(r=>setTimeout(r,350));if(!HF.on)return'';HF.alts=[];if(hfMode()==='free'){beepStart();await new Promise(r=>setTimeout(r,280))}
  hfStatus(hfMode()==='tap'?'Tippen Sie auf den Bildschirm und antworten Sie':'Ich höre zu …','lis');hfHeard('');
  return hfMode()==='tap'?listenTap(silence,max):listenFree(silence,max,noSpeech,long)}
 function listenFree(silence,max,noSpeech,long){return new Promise(res=>{let text='',interim='',last=Date.now(),t0=Date.now(),heard=false,done=false,rec=null,fails=0;
- const finish=()=>{if(done)return;done=true;clearInterval(tm);HF.cancel=null;try{rec.onend=null;rec.abort()}catch(e){}res((text+' '+interim).replace(/\s+/g,' ').trim())};
+ const finish=()=>{if(done)return;done=true;clearInterval(tm);HF.cancel=null;try{rec.onend=null;rec.abort()}catch(e){}if(heard)beepEnd();res((text+' '+interim).replace(/\s+/g,' ').trim())};
  const begin=()=>{try{rec=new SRC();rec.lang=HFLANG;rec.interimResults=true;rec.continuous=long;rec.maxAlternatives=5;
   rec.onresult=ev=>{interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal){text+=' '+r[0].transcript;for(let k=1;k<r.length;k++)HF.alts.push(r[k].transcript)}else interim+=r[0].transcript}heard=true;last=Date.now();hfHeard((text+' '+interim).trim())};
   rec.onerror=ev=>{if(/not-allowed|service-not-allowed/.test(ev.error)){HF.err='Das Mikrofon ist nicht erlaubt. Bitte erlauben Sie den Zugriff in den Browser-Einstellungen.';finish()}else if(ev.error==='network'){if(++fails>2){HF.err='Die Spracherkennung braucht eine Internetverbindung.';finish()}}};
@@ -1100,7 +1267,7 @@ function listenTap(silence,max){return new Promise(res=>{let text='',part='',las
  const finish=()=>{if(done)return;done=true;clearInterval(tm);HF.sink=null;HF.cancel=null;$('hfView').onclick=null;const out=(text+' '+part).replace(/\s+/g,' ').trim();let p;try{p=started?DIC.stop():null}catch(e){}Promise.resolve(p).catch(()=>{}).then(()=>res(out))};
  HF.cancel=finish;
  HF.sink={p:t=>{part=t;last=Date.now();hfHeard((text+' '+part).trim())},f:t=>{text+=' '+t;part='';last=Date.now();hfHeard(text.trim())},s:st=>{if(st!=='listening'&&started)finish()}};
- $('hfView').onclick=ev=>{if(ev.target.closest('button'))return;if(started)return finish();started=true;t0=Date.now();last=Date.now();hfStatus('Ich höre zu … (tippen zum Beenden)','lis');
+ $('hfView').onclick=ev=>{if(ev.target.closest('button'))return;if(started){beepEnd();return finish()}started=true;beepStart();t0=Date.now();last=Date.now();hfStatus('Ich höre zu … (tippen zum Beenden)','lis');
   DIC.start().catch(()=>{HF.err='Das Mikrofon ist gerade nicht verfügbar.';finish()});
   tm=setInterval(()=>{const n=Date.now();if(n-last>silence+600&&(text||part))finish();else if(n-t0>max)finish()},200)}})}
 
@@ -1112,13 +1279,22 @@ function cmdOf(t){const w=toks(t);if(!w.length||w.length>4)return null;const s=w
  if(/\blangsamer\b/.test(s))return'slow';if(/(wiederhol|nochmal|noch mal|bitte was|wie bitte)/.test(s))return'repeat';
  if(/(loesung|weiss nicht|keine ahnung|ich weiss es nicht)/.test(s))return'solution';if(/\b(weiter|ueberspringen|naechste)\b/.test(s))return'skip';return null}
 function numOf(t){const w=toks(t);const N={1:['1','eins','erste','erstens','erster','ersten','erstes','a'],2:['2','zwei','zwo','zweite','zweitens','zweiter','zweiten','zweites','b','be'],3:['3','drei','dritte','drittens','dritter','dritten','drittes','c','ce','zeh']};
- for(const k of[1,2,3])if(w.some(x=>N[k].includes(x)))return k;return 0}
+ for(const k of[1,2,3])if(w.some(x=>N[k].includes(x)))return k;const PN={'068':1,'0868':1,'83':2,'27':3};if(w.length<=3)for(const x of w){const p=koeln(x);if(PN[p]&&x.length<=6)return PN[p]}return 0}
 function overlap(a,b){const A=toks(a).filter(x=>x.length>2),B=new Set(toks(b).filter(x=>x.length>2));if(!A.length||!B.size)return 0;return A.filter(x=>B.has(x)).length/B.size}
 function minus(t,tpl){const r=toks(t);for(const x of toks(tpl)){const i=r.indexOf(x);if(i>=0)r.splice(i,1)}return r}
 const cands=r=>r&&r.text?[r.text,...(r.alts||[])]:[];
 const ARTS={der:['der','dehr','dea','dear','ter','tea'],die:['die','di','dee','dii','d'],das:['das','dass','dahs','tas','tass']};
-function artOf(r){for(const c of cands(r)){const w=toks(c);for(const x of w){for(const g of['der','die','das'])if(x===g)return g;for(const g of['der','die','das'])if(ARTS[g].includes(x))return g}}return null}
-const fuzzyHas=(r,word)=>{const t=nz(word);return cands(r).some(c=>{const n=nz(c);if(n.includes(t))return true;return t.length>=6&&toks(c).some(x=>lev(x,t)<=1)})};
+const AC_={der:'27',die:'2',das:'28'};
+function artOf(r,noun){const nc=noun?koeln(nz(noun).replace(/ /g,'')):'';
+ for(const c of cands(r)){const w=toks(c);if(!w.length)continue;
+  for(const x of w){for(const g of['der','die','das'])if(x===g)return g}
+  for(const x of w){for(const g of['der','die','das'])if(ARTS[g].includes(x))return g}
+  let i=-1;if(nc)i=w.findIndex((x,j)=>j>0&&phSim(koeln(x),nc)>=.75);const cand=i>0?w[i-1]:w[0];
+  const k=koeln(cand);for(const g of['der','die','das'])if(k===AC_[g]&&cand.length<=4)return g}
+ return null}
+function ngramHit(c,target,min){const t=phon(nz(target));if(t.length<2)return false;const w=toks(c);
+ for(let n=1;n<=3;n++)for(let i=0;i+n<=w.length;i++)if(phSim(phon(w.slice(i,i+n).join(' ')),t)>=min)return true;return false}
+const fuzzyHas=(r,word)=>{const t=nz(word);return cands(r).some(c=>{const n=nz(c);if(n.includes(t.replace(/ /g,''))||n.replace(/ /g,'').includes(t.replace(/ /g,'')))return true;if(t.length>=6&&toks(c).some(x=>lev(x,t)<=1))return true;return ngramHit(c,word,t.length>=8?.8:.86)})};
 const heardSay=r=>r&&r.text?'Ich habe verstanden: „'+r.text+'“. ':'';
 const GOOD=['Richtig!','Sehr gut!','Genau!','Perfekt!','Bravo!'],BAD=['Leider nicht.','Nicht ganz.','Knapp daneben.'];
 
@@ -1142,20 +1318,22 @@ async function arnoldNews(up){if(up){const s=STAGES[stageOf(P.xp||0)];await say(
 
 /* --- Aufgaben --- */
 const T={
-async art(it){const r=await ask('Welcher Artikel? '+it.w+'.',{silence:1100,max:7000});if(r.cmd==='stop')return;
- const g=artOf(r);const ok=!r.cmd&&g===it.g;const up=score(ok,'A:'+it.id);
+async art(it){const r=await ask(pick(['Welcher Artikel? ','Der, die oder das? ','Artikel bitte: ','Sagen Sie das Wort mit Artikel: '])+it.w+'.',{silence:1100,max:7000});if(r.cmd==='stop')return;
+ const g=artOf(r,it.w);const ok=!r.cmd&&g===it.g;const up=score(ok,'A:'+it.id);
  await say(ok?pick(GOOD)+' '+it.g+' '+it.w+'.':(r.cmd?'':pick(BAD)+' '+heardSay(r))+'Es heißt: '+it.g+' '+it.w+'.');await arnoldNews(up)},
-async plu(it){const r=await ask('Wie lautet der Plural? '+it.g+' '+it.w+'.',{silence:1200,max:8000});if(r.cmd==='stop')return;
+async plu(it){const r=await ask(pick(['Wie lautet der Plural? ','Bitte die Mehrzahl: ','Plural von: '])+it.g+' '+it.w+'.',{silence:1200,max:8000});if(r.cmd==='stop')return;
  const pw=nz(it.pl).split(' ').pop();const ok=!r.cmd&&cands(r).some(c=>toks(c).includes(pw));const up=score(ok,'P:'+it.id);
  await say((ok?pick(GOOD):(r.cmd?'':pick(BAD)+' '+heardSay(r)))+' '+it.g+' '+it.w+', die '+it.pl+'.');await arnoldNews(up)},
-async voc(it){const r=await ask('Welches Wort ist gemeint? Bitte mit Artikel. '+it.def+'.',{silence:1300,max:9000});if(r.cmd==='stop')return;
- const hasW=fuzzyHas(r,it.w),g=artOf(r);
+async voc(it){const r=await ask(pick(['Welches Wort ist gemeint? Bitte mit Artikel. ','Wie heißt das? Mit Artikel, bitte. ','Gesucht ist ein Wort mit Artikel: '])+it.def+'.',{silence:1300,max:9000});if(r.cmd==='stop')return;
+ const hasW=fuzzyHas(r,it.w),g=artOf(r,it.w);
  let ok=false,msg;if(r.cmd)msg='Die Lösung ist: '+it.g+' '+it.w+'.';else if(hasW&&g===it.g){ok=true;msg=pick(GOOD)+' '+it.g+' '+it.w+'.'}else if(hasW)msg='Das Wort stimmt, aber der Artikel ist '+it.g+'. Also: '+it.g+' '+it.w+'.';else msg=pick(BAD)+' '+heardSay(r)+'Gemeint ist: '+it.g+' '+it.w+'.';
  const up=score(ok,it.id);await say(msg);await arnoldNews(up)},
 async q(it){const opts=it.op,list=opts.length===2?opts[0]+' oder '+opts[1]:opts.slice(0,-1).join(', ')+' oder '+opts[opts.length-1];
  const r=await ask('Lückensatz. '+it.de.replace('___','… Lücke …')+' Was passt: '+list+'?',{silence:1400,max:12000});if(r.cmd==='stop')return;
  const okC=c=>{const rest=minus(c,it.de.replace('___',' '));const hit=opts.map(o=>toks(o).every(x=>rest.includes(x)));return hit[0]&&!hit.slice(1).some((h,i)=>h&&toks(opts[i+1]).length>=toks(opts[0]).length)};
- const ok=!r.cmd&&cands(r).some(okC);
+ let ok=!r.cmd&&cands(r).some(okC);
+ if(!ok&&!r.cmd&&r.text&&!cands(r).some(c=>{const rest=minus(c,it.de.replace('___',' '));return opts.some(o=>toks(o).every(x=>rest.includes(x)))})){
+  const oc=opts.map(o=>phon(nz(o)));if(new Set(oc).size===oc.length){const hits=opts.map((o,i)=>cands(r).some(c=>{const rest=minus(c,it.de.replace('___',' ')).join(' ');return rest&&ngramHit(rest,o,.99)}));ok=hits[0]&&!hits.slice(1).some(Boolean)}}
  const full=it.de.replace('___',opts[0]);const up=score(ok,it.id);await say((ok?pick(GOOD):(r.cmd?'':pick(BAD)+' '+heardSay(r)))+' '+full+' '+(ok?'':it.nt));await arnoldNews(up)},
 async f(it){const two=Math.random()<.5,a=two?it.wr:it.de,b=two?it.de:it.wr,right=two?2:1;
  const r=await ask('Welcher Satz ist richtig? Erstens: '+a+' Zweitens: '+b+' Sagen Sie eins oder zwei.',{silence:1300,max:10000});if(r.cmd==='stop')return;
@@ -1187,11 +1365,16 @@ async sp(x,k,i){const r=await ask('Sprechaufgabe, Niveau '+x[0]+'. '+x[1]+' Antw
 
 /* --- Auswahl der nächsten Aufgabe: Typen und Niveaus im Wechsel --- */
 const PATTERN=['art','voc','q','plu','f','q','p','hv','art','q','voc','f','plu','sp'],LEVELS=['B2','C1','B2','C2'];
-function pickItem(pred,keyFn){const lv=LEVELS[HF.n%4];let pool=ITEMS.filter(it=>pred(it)&&it.lv===lv);if(!pool.length)pool=ITEMS.filter(pred);
- const due=pool.filter(it=>isDue(keyFn(it))).sort((a,b)=>P.c[keyFn(a)].due-P.c[keyFn(b)].due);if(due.length)return due[0];
- const fresh=pool.filter(it=>!P.c[keyFn(it)]);return pick(fresh.length?fresh:pool)}
+function pickItem(pred,keyFn){const lv=HF.curLv||'B2';let pool=ITEMS.filter(it=>pred(it)&&it.lv===lv);if(!pool.length)pool=ITEMS.filter(pred);
+ HF.recent=HF.recent||[];{const f=pool.filter(it=>!HF.recent.includes(it.id));if(f.length)pool=f}
+ const due=shuf(pool.filter(it=>isDue(keyFn(it)))).slice(0,6);let it;if(due.length&&Math.random()<.7)it=pick(due);
+ if(it){HF.recent=[it.id,...HF.recent].slice(0,40);return it}
+ const fresh=pool.filter(it=>!P.c[keyFn(it)]);it=pick(fresh.length&&Math.random()<.75?fresh:pool);HF.recent=[it.id,...HF.recent].slice(0,40);return it}
 const sameWords=it=>{const s=it.op.map(o=>toks(o).sort().join(' '));return new Set(s).size<s.length};
-async function nextTask(){const type=PATTERN[HF.n%PATTERN.length];const lv=LEVELS[HF.n%4];HF.n++;
+const WEIGHTS={art:4,voc:4,q:5,plu:3,f:3,p:3,hv:1.2,sp:1};
+function rndType(){let t,guard=0;do{let s=Math.random()*Object.values(WEIGHTS).reduce((a,b)=>a+b,0);for(const k in WEIGHTS){s-=WEIGHTS[k];if(s<=0){t=k;break}}t=t||'q'}while((t===HF.last||((t==='hv'||t==='sp')&&HF.n-(HF.lastLong||-9)<6))&&++guard<20);HF.last=t;if(t==='hv'||t==='sp')HF.lastLong=HF.n;return t}
+function rndLevel(){const r=Math.random();let l=r<.4?'B2':r<.72?'C1':'C2';if(l===HF.lv1&&l===HF.lv2)l=l==='B2'?pick(['C1','C2']):'B2';HF.lv2=HF.lv1;HF.lv1=l;return l}
+async function nextTask(){const type=rndType();const lv=rndLevel();HF.curLv=lv;HF.n++;
  if(type==='art')return T.art(pickItem(it=>it.t==='n',it=>'A:'+it.id));
  if(type==='plu')return T.plu(pickItem(it=>it.t==='n'&&it.pl,it=>'P:'+it.id));
  if(type==='voc')return T.voc(pickItem(it=>it.t==='n',it=>it.id));
@@ -1207,14 +1390,23 @@ document.addEventListener('visibilitychange',()=>{if(HF.on&&document.visibilityS
 function drawHF(){const a=$('hfArn');if(a)a.innerHTML=arnoldSVG(stageOf(P.xp||0));const s=$('hfSc');if(s)s.textContent=HF.tot?`${HF.ok} von ${HF.tot} richtig · Kraft ${P.xp||0}`:`Kraft ${P.xp||0}`}
 async function hfStart(){const m=hfMode();$('hf').classList.add('on');document.body.style.overflow='hidden';drawHF();
  if(!m){hfStatus('Dieser Browser kann nicht zuhören.','');hfText(window.claude?'Hier ist das Diktat nicht verfügbar. Öffnen Sie die HTML-Datei in Chrome (Android oder PC).':'Bitte verwenden Sie Chrome auf Android oder am PC. Safari und Firefox unterstützen die Spracherkennung nur eingeschränkt.');return}
- HF.on=true;HF.paused=false;HF.rate=1;HF.ok=0;HF.tot=0;wake();
+ HF.on=true;HF.paused=false;HF.rate=1;HF.ok=0;HF.tot=0;wake();const my=++HF.sess;
  await say('Willkommen beim freihändigen Training, Niveau B2 bis C2. Ich stelle Ihnen Aufgaben und korrigiere Sie. Sie können jederzeit sagen: weiter, wiederholen, langsamer, Lösung, Pause oder Stopp.'+(m==='tap'?' Tippen Sie vor jeder Antwort einmal auf den Bildschirm.':' Los geht’s!'));
- while(HF.on){try{await nextTask()}catch(e){if(HF.on)await say('Da ist etwas schiefgegangen. Nächste Aufgabe.')}
+ while(HF.on&&HF.sess===my){try{await nextTask()}catch(e){if(HF.on)await say('Da ist etwas schiefgegangen. Nächste Aufgabe.')}
   if(HF.on&&HF.tot&&HF.n%7===0)await say(pick(['Zwischenstand: ','Kurzer Zwischenstand: '])+HF.ok+' von '+HF.tot+' richtig. '+pick(['Arnold ist beeindruckt.','Weiter so!','Arnold macht gerade Liegestütze vor Freude.','Die Muskeln wachsen.']))}}
-function hfStop(){if(!HF.on&&!$('hf').classList.contains('on'))return;const was=HF.on;HF.on=false;HF.paused=false;try{HF.cancel&&HF.cancel()}catch(e){}stopSpeak();
+function hfStop(){HF.sess++;if(!HF.on&&!$('hf').classList.contains('on'))return;const was=HF.on;HF.on=false;HF.paused=false;try{HF.cancel&&HF.cancel()}catch(e){}stopSpeak();
  try{HF.wake&&HF.wake.release()}catch(e){}HF.wake=null;
  if(was&&HF.tot){const t='Training beendet. '+HF.ok+' von '+HF.tot+' richtig. Bis zum nächsten Mal!';hfText(t);hfStatus('Beendet','');try{if(TT)TT.speak(t,{language:'de'}).catch(()=>{});else nativeSpeak(t,1)}catch(e){}}}
-$('goHF').onclick=()=>hfStart();
+$('goHF').onclick=()=>{audioInit();hfStart()};
+async function micTest(){audioInit();const m=hfMode();$('hf').classList.add('on');document.body.style.overflow='hidden';drawHF();
+ if(!m){hfStatus('Dieser Browser kann nicht zuhören.','');hfText('Bitte Chrome auf Android oder am PC verwenden.');return}
+ HF.on=true;HF.rate=1;wake();const my=++HF.sess;
+ for(let i=0;i<3&&HF.on&&HF.sess===my;i++){await say(i?'Noch einmal. Sagen Sie nach dem Ton einen anderen Satz.':'Mikrofontest. Sagen Sie nach dem Ton einen deutschen Satz, zum Beispiel: Die Baustelle liegt gegenüber dem Bahnhof.');
+  const t=await listen({silence:1600,max:12000});if(HF.sess!==my)return;if(HF.err){const e=HF.err;HF.err=null;await say(e);break}if(!HF.on)break;
+  const alts=HF.alts.filter(a=>a&&a!==t),info='Erkannt: „'+(t||'—')+'“'+(alts.length?'\nAndere Möglichkeiten: '+alts.map(a=>'„'+a+'“').join(', '):'')+'\nSprache der Erkennung: '+HFLANG;
+  await say(t?'Ich habe verstanden: '+t:'Ich habe nichts gehört.');if(HF.sess!==my)return;hfText(info);await new Promise(r=>setTimeout(r,3500));if(HF.sess!==my)return}
+ if(HF.on&&HF.sess===my){await say('Test beendet.');HF.on=false;hfStatus('Test beendet','')}}
+$('goMic').onclick=()=>micTest();
 const langLbl=()=>{const b=$('hfLang');if(b)b.textContent='Erkennung: '+(HFLANG==='de-AT'?'Österreich':'Deutschland')};langLbl();
 $('hfLang').onclick=()=>{HFLANG=HFLANG==='de-DE'?'de-AT':'de-DE';try{localStorage.setItem('dt-de-lang',HFLANG)}catch(e){}langLbl()};
 $('hfStop').onclick=()=>{hfStop();$('hf').classList.remove('on');document.body.style.overflow='';home()};
