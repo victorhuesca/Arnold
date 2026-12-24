@@ -2848,7 +2848,7 @@ async q(it){const opts=it.op,list=opts.length===2?opts[0]+' oder '+opts[1]:opts.
   const oc=opts.map(o=>phon(nz(o)));if(new Set(oc).size===oc.length){const hits=opts.map((o,i)=>cands(r).some(c=>{const rest=minus(c,it.de.replace('___',' ')).join(' ');return rest&&ngramHit(rest,o,.99)}));ok=hits[0]&&!hits.slice(1).some(Boolean)}}
  const full=it.de.replace('___',opts[0]);const up=score(ok,it.id);await say((ok?pick(GOOD):(r.cmd?'':pick(BAD)+' '+heardSay(r)))+' '+full+' '+(ok?'':it.nt));await arnoldNews(up)},
 async f(it){const two=Math.random()<.5,a=two?it.wr:it.de,b=two?it.de:it.wr,right=two?2:1;
- const r=await ask('Welcher Satz ist richtig? Erstens: '+a+' Zweitens: '+b+' Sagen Sie eins oder zwei.',{silence:1300,max:10000});if(r.cmd==='stop')return;
+ const r=await ask('Eins: '+a+' Zwei: '+b+' Welcher ist richtig?',{silence:1300,max:10000});if(r.cmd==='stop')return;
  let n=0;for(const c of cands(r)){n=numOf(c);if(n)break}if(!n&&r.text){const s1=overlap(r.text,a),s2=overlap(r.text,b);n=s1>s2?1:s2>s1?2:0}
  const ok=!r.cmd&&n===right;const up=score(ok,it.id);await say((ok?pick(GOOD):(r.cmd?'':pick(BAD)+' '+heardSay(r)))+' Richtig ist: '+it.de+' '+it.nt);await arnoldNews(up)},
 async p(it){const r=await ask('Situation: '+it.sit+' Was sagen Sie?',{silence:1800,max:20000});if(r.cmd==='stop')return;
@@ -2856,16 +2856,16 @@ async p(it){const r=await ask('Situation: '+it.sit+' Was sagen Sie?',{silence:18
  await say(ok?pick(GOOD)+' Man kann zum Beispiel sagen: '+it.de:'Eine passende Formulierung ist: '+it.de);await arnoldNews(up);
  const r2=await ask('Sprechen Sie bitte nach: '+it.de,{silence:1500,max:15000});if(r2.cmd==='stop'||r2.cmd)return;
  await say(Math.max(0,...cands(r2).map(c=>overlap(c,it.de)))>=.6?'Sehr schön ausgesprochen.':'Gut. Hören Sie es noch einmal: '+it.de)},
-async hv(x,k,i){await say('Hörverstehen, Niveau '+x.n+'. '+x.t+'. Hören Sie gut zu.');if(!HF.on)return;await say(x.x,.95);let right=0;
+async hv(x,k,i){await say('Hörverstehen: '+x.t+'.');if(!HF.on)return;await say(x.x,.95);let right=0;
  for(let j=0;j<x.q.length&&HF.on;j++){const q=x.q[j],o=shuf(q.slice(1).map((t,ix)=>({t,ok:ix===0})));
   const r=await ask('Frage '+(j+1)+': '+q[0]+' Eins: '+o[0].t+'. Zwei: '+o[1].t+'. Drei: '+o[2].t+'.',{silence:1300,max:10000});if(r.cmd==='stop')return;
   if(r.cmd==='skip')break;let n=0;for(const c of cands(r)){n=numOf(c);if(n)break}if(!n&&r.text){const sc=o.map(z=>Math.max(0,...cands(r).map(c=>overlap(c,z.t))));const m=Math.max(...sc);if(m>0)n=sc.indexOf(m)+1}
   const ok=!r.cmd&&n&&o[n-1].ok;if(ok)right++;const ci=o.findIndex(z=>z.ok);const up=score(!!ok);
   await say(ok?pick(GOOD):(r.cmd?'':pick(BAD)+' '+heardSay(r))+'Richtig ist '+['eins','zwei','drei'][ci]+': '+o[ci].t);await arnoldNews(up)}
  rec('H:'+k+':'+i,right===x.q.length,0);await say(right+' von '+x.q.length+' richtig.')},
-async sp(x,k,i){const r=await ask('Sprechaufgabe, Niveau '+x[0]+'. '+x[1]+' Antworten Sie in mehreren Sätzen. Wenn Sie fertig sind, machen Sie einfach eine kurze Pause.',{silence:3500,max:120000,noSpeech:15000});if(r.cmd==='stop')return;
+async sp(x,k,i){const r=await ask('Sprechaufgabe: '+x[1],{silence:3500,max:120000,noSpeech:15000});if(r.cmd==='stop')return;
  if(r.cmd){await say('Hier ist eine Musterantwort. '+x[2]);return}
- await say('Danke. Ich korrigiere Ihre Antwort.');let res;
+ await say('Moment, ich korrigiere.');let res;
  try{res=SAM?await SAM.json(aiPrompt(x[1],r.text,x[0]),{modelTier:'default'}):await ltCheck(r.text)}catch(e){await say('Die Korrektur hat leider nicht geklappt. Hier ist eine Musterantwort. '+x[2]);return}
  const fx=Array.isArray(res.fehler)?res.fehler:[];const up=score(fx.length<=1,null);rec('S:'+k+':'+i,fx.length<=1,fx.length<=1?3:1);
  if(!fx.length)await say('Sehr gut, ich habe keine Fehler gefunden.');
@@ -2873,7 +2873,7 @@ async sp(x,k,i){const r=await ask('Sprechaufgabe, Niveau '+x[0]+'. '+x[1]+' Antw
   for(const f of fx.slice(0,3)){if(!HF.on)return;await say('Statt „'+f.falsch+'“ besser: „'+f.richtig+'“.'+(SAM&&f.erklaerung?' '+f.erklaerung:''))}
   await say('Die korrigierte Version lautet: '+(res.korrigiert||r.text))}
  await arnoldNews(up);
- const r2=await ask('Möchten Sie eine Musterantwort hören? Sagen Sie ja oder weiter.',{silence:1100,max:7000});if(r2.text&&/\bja\b|gerne|bitte/.test(nz(r2.text)))await say(res.muster||x[2])}};
+ const r2=await ask('Musterantwort hören? Ja oder weiter.',{silence:1100,max:7000});if(r2.text&&/\bja\b|gerne|bitte/.test(nz(r2.text)))await say(res.muster||x[2])}};
 
 /* --- Auswahl der nächsten Aufgabe: Typen und Niveaus im Wechsel --- */
 const PATTERN=['art','voc','q','plu','f','q','p','hv','art','q','voc','f','plu','sp'],LEVELS=['B2','C1','B2','C2'];
@@ -2903,7 +2903,7 @@ function drawHF(){const a=$('hfArn');if(a)a.innerHTML=arnoldSVG(stageOf(P.xp||0)
 async function hfStart(){const m=hfMode();$('hf').classList.add('on');document.body.style.overflow='hidden';drawHF();
  if(!m){hfStatus('Dieser Browser kann nicht zuhören.','');hfText(window.claude?'Hier ist das Diktat nicht verfügbar. Öffnen Sie die HTML-Datei in Chrome (Android oder PC).':'Bitte verwenden Sie Chrome auf Android oder am PC. Safari und Firefox unterstützen die Spracherkennung nur eingeschränkt.');return}
  HF.on=true;HF.paused=false;HF.rate=1;HF.ok=0;HF.tot=0;wake();const my=++HF.sess;
- await say('Willkommen beim freihändigen Training, Niveau B2 bis C2. Ich stelle Ihnen Aufgaben und korrigiere Sie. Sie können jederzeit sagen: weiter, wiederholen, langsamer, Lösung, Pause oder Stopp.'+(m==='tap'?' Tippen Sie vor jeder Antwort einmal auf den Bildschirm.':' Los geht’s!'));
+ await say('Willkommen im Mix freihändig! Befehle: weiter, nochmal, langsamer, Lösung, Pause, Stopp.'+(m==='tap'?' Vor jeder Antwort auf den Bildschirm tippen.':''));
  while(HF.on&&HF.sess===my){try{await nextTask()}catch(e){if(HF.on)await say('Da ist etwas schiefgegangen. Nächste Aufgabe.')}
   if(HF.on&&HF.tot&&HF.n%7===0)await say(pick(['Zwischenstand: ','Kurzer Zwischenstand: '])+HF.ok+' von '+HF.tot+' richtig. '+pick(['Arnold ist beeindruckt.','Weiter so!','Arnold macht gerade Liegestütze vor Freude.','Die Muskeln wachsen.']))}}
 function hfStop(){HF.sess++;if(!HF.on&&!$('hf').classList.contains('on'))return;const was=HF.on;HF.on=false;HF.paused=false;try{HF.cancel&&HF.cancel()}catch(e){}stopSpeak();
@@ -2936,46 +2936,58 @@ const HNCATS={kunde:{n:'Kunde',w:['kunde','kundin','kunden','privatkunde','priva
 function catOf(r){let best=null,bl=0;for(const c of cands(r)){const n=' '+nz(c)+' ';for(const k in HNCATS)for(const w of HNCATS[k].w){const hit=w.length>=6?n.includes(w):n.includes(' '+w+' ');if(hit&&w.length>bl){best=k;bl=w.length}}}
  if(best)return best;for(const c of cands(r))for(const k in HNCATS)for(const w of HNCATS[k].w)if(w.length>=5&&ngramHit(c,w,.85))return k;return null}
 const HN={cat:'alle',skip:[]};
+/* Lange Sätze in kurze Abschnitte zum Nachsprechen teilen (höchstens etwa 7 Wörter) */
+const HN_MAX=7,HN_BREAK=/^(und|oder|aber|sondern|weil|dass|damit|wenn|sofern|bevor|nachdem|obwohl|sodass|denn|da|als|ob|um|statt|ohne|bis|während|zumal)$/i,HN_PREP=/^(mit|für|auf|in|im|ins|an|am|bei|beim|nach|vor|über|unter|zum|zur|von|vom|aus|durch|gegen|seit|ab|wegen|laut|gemäß|innerhalb|außerhalb)$/i;
+const HN_NOEND=/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein|keine|keinen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|zwanzig|hundert|\d+|mit|für|auf|in|im|an|am|bei|zu|zum|zur|von|vom|neben|über|unter|nach|vor|bis|etwa|rund|sehr|so|ganz|mein|meine|unser|unsere|ihr|ihre|Ihr|Ihre|Ihren|Ihrem|Ihrer|diese|dieser|diesen|dieses|jede|jeden|jeder|alle|allen|mehrere|einige|beide)$/;
+function hnSplitWords(w){if(w.length<=HN_MAX)return[w];const mid=w.length/2;let best=-1,bs=1e9;
+ for(let i=3;i<=w.length-3;i++){const x=w[i].replace(/[^\wäöüÄÖÜß]/g,'');let s=Math.abs(i-mid);if(HN_BREAK.test(x))s-=2.5;else if(HN_PREP.test(x))s-=1.5;else s+=1;if(/[,;:]$/.test(w[i-1]))s-=3;if(HN_NOEND.test(w[i-1].replace(/[^\wäöüÄÖÜß]/g,'')))s+=6;if(/^[a-zäöüß]/.test(w[i])&&/^(bis|und|oder)$/i.test(w[i])&&/^\d|zwei|drei|vier|fünf|sechs|acht|zehn/i.test(w[i-1]))s+=6;if(s<bs){bs=s;best=i}}
+ if(best<0)best=Math.round(mid);return[...hnSplitWords(w.slice(0,best)),...hnSplitWords(w.slice(best))]}
+function hnChunks(t){const out=[];for(const s of t.split(/(?<=[.!?;:])\s+/)){let parts=s.split(/(?<=,)\s+/).map(p=>p.split(/\s+/));const m=[];
+  for(const p of parts){if(m.length&&(p.length<3||m[m.length-1].length<3)&&m[m.length-1].length+p.length<=HN_MAX)m[m.length-1]=m[m.length-1].concat(p);else m.push(p)}
+  for(const p of m)for(const q of hnSplitWords(p))out.push(q.join(' '))}
+ const r=[];for(const c of out.filter(Boolean)){const pv=r[r.length-1];if(pv&&pv.split(' ').length===1&&/,$/.test(pv)&&c.split(' ').length<=HN_MAX)r[r.length-1]=pv+' '+c;else r.push(c)}return r}
 const hnKey=c=>'K:'+c.nr;
 function hnPool(){return CONVS.filter(c=>HN.cat==='alle'||c.pa===HN.cat||c.th===HN.cat)}
 function hnPick(){let pool=hnPool().filter(c=>!HN.skip.includes(c.nr)&&c.nr!==HN.last);if(!pool.length){HN.skip=[];pool=hnPool().filter(c=>c.nr!==HN.last);if(!pool.length)pool=hnPool()}
  const undone=pool.filter(c=>!P.c[hnKey(c)]),done=pool.filter(c=>P.c[hnKey(c)]).sort((a,b)=>P.c[hnKey(a)].t-P.c[hnKey(b)].t);
  if(undone.length&&(Math.random()<.85||!done.length))return pick(undone);return pick(done.slice(0,Math.max(3,Math.ceil(done.length/2))))}
 async function hnCategory(my){for(let i=0;i<3&&HF.on&&HF.sess===my;i++){
-  const r=await ask(i?'Bitte nennen Sie eine Kategorie, zum Beispiel Kunde, Baustelle oder alle.':'Welche Kategorie möchten Sie üben? Nach Gesprächspartner: Kunde, Bauherr, Baufirma, Fachplaner oder Behörde. Nach Thema: Baustelle, Innenraum, Umbau, Kosten oder Konflikte. Oder sagen Sie einfach: alle.',{silence:1400,max:9000});
+  const r=await ask(i?'Welche Kategorie? Zum Beispiel Kunde, Baustelle oder alle.':'Welche Kategorie? Kunde, Bauherr, Baufirma, Fachplaner, Behörde. Oder: Baustelle, Innenraum, Umbau, Kosten, Konflikte. Oder alle.',{silence:1400,max:9000});
   if(r.cmd==='stop'||!HF.on)return false;const k=r.text?catOf(r):null;
-  if(k){HN.cat=k;HN.skip=[];const pool=hnPool(),neu=pool.filter(c=>!P.c[hnKey(c)]).length;await say('Kategorie '+HNCATS[k].n+'. '+pool.length+' Gespräche, davon '+neu+' noch nicht geübt.');return true}
+  if(k){HN.cat=k;HN.skip=[];const pool=hnPool(),neu=pool.filter(c=>!P.c[hnKey(c)]).length;await say('Willkommen in der Kategorie '+HNCATS[k].n+'!');return true}
   if(r.text)await say('Ich habe „'+r.text+'“ verstanden, aber keine Kategorie erkannt.')}
- HN.cat='alle';await say('Ich nehme alle Kategorien.');return true}
+ HN.cat='alle';await say('Willkommen in allen Kategorien!');return true}
 async function hnOffer(my){while(HF.on&&HF.sess===my){const c=hnPick();
-  const r=await ask('Gespräch Nummer '+c.nr+': '+c.ti+'. Möchten Sie dieses Gespräch üben? Sagen Sie ja oder weiter.',{silence:1200,max:7000});
+  const r=await ask('Nummer '+c.nr+': '+c.ti+'. Ja oder weiter?',{silence:1200,max:7000});
   if(r.cmd==='stop'||!HF.on)return null;if(r.cmd==='skip'||r.cmd==='solution'){HN.skip.push(c.nr);continue}
   const t=' '+nz(r.text||'')+' ';
   if(/kategor/.test(t)){if(!await hnCategory(my))return null;continue}
   if(/ ja | jawohl | gerne? | ok | okay | machen | los | beginnen | starten | start | klar | passt | gut /.test(t))return c;
   if(/ nein | naechst| andere| ueberspring| weiter /.test(t)){HN.skip.push(c.nr);continue}
-  await say('Bitte sagen Sie ja, weiter oder Kategorie.')}return null}
-async function hnRun(c,my){const n=c.lines.length;await say('Gespräch Nummer '+c.nr+'. '+c.ti+'.');await say(c.intro);
+  await say('Ja, weiter oder Kategorie?')}return null}
+async function hnRun(c,my){const n=c.lines.length;await say(c.intro);let cue=0;
  let mine=0;for(let i=0;i<n&&HF.on&&HF.sess===my;i++){const L=c.lines[i];const sc=$('hfSc');if(sc)sc.textContent='Gespräch '+c.nr+' · Satz '+(i+1)+' von '+n;
   if(HF.paused){await waitPaused();i--;continue}
   if(L.who==='P'){await say(L.t,1,'P');continue}
-  mine++;let guard=0;
-  while(HF.on&&HF.sess===my&&guard++<4){await say(L.t,1,'A');if(!HF.on||HF.paused)break;await say('Wiederholen.');if(!HF.on||HF.paused)break;
-   const w=L.t.split(/\s+/).length;const t=await listen({silence:1200,max:w*650+2000,noSpeech:4500+w*250});if(HF.err){const e=HF.err;HF.err=null;await say(e);hfStop();return false}
-   const cm=(toks(t).length<=2&&overlap(t,L.t)<.5)?cmdOf(t):null;if(cm==='stop'){hfStop();return false}if(cm==='pause'){await hfPause();continue}if(cm==='repeat')continue;if(cm==='slow'){HF.rate=.8;continue}break}
+  mine++;const parts=hnChunks(L.t);
+  for(let j=0;j<parts.length&&HF.on&&HF.sess===my;j++){const seg=parts[j];let guard=0;
+   while(HF.on&&HF.sess===my&&guard++<4){await say(seg,1,'A');if(!HF.on||HF.paused)break;if(cue++<2){await say('Wiederholen.');if(!HF.on||HF.paused)break}
+    const w=seg.split(/\s+/).length;const t=await listen({silence:1100,max:w*700+1500,noSpeech:4000+w*300});if(HF.err){const e=HF.err;HF.err=null;await say(e);hfStop();return false}
+    const cm=(toks(t).length<=2&&overlap(t,seg)<.5)?cmdOf(t):null;if(cm==='stop'){hfStop();return false}if(cm==='pause'){await hfPause();continue}if(cm==='repeat')continue;if(cm==='slow'){HF.rate=.8;continue}break}
+   if(HF.paused)break}
   if(HF.paused){await waitPaused();i--;continue}}
  if(!HF.on||HF.sess!==my)return false;HN.last=c.nr;const k=hnKey(c),o=P.c[k];P.c[k]={b:1,due:0,e:0,t:Date.now(),n:((o&&o.n)||0)+1};addXp(2+mine);drawHF();
- await say('Gespräch Nummer '+c.nr+' abgeschlossen. '+pick(['Sehr gut gemacht!','Ausgezeichnet!','Prima, das war flüssig.','Arnold hat mitgesprochen und ist begeistert.']));return true}
+ await say(pick(['Geschafft!','Sehr gut!','Prima!','Ausgezeichnet!']));return true}
 async function hnStart(){audioInit();const m=hfMode();$('hf').classList.add('on');document.body.style.overflow='hidden';drawHF();
  if(!m){hfStatus('Dieser Browser kann nicht zuhören.','');hfText('Bitte Chrome auf Android oder am PC verwenden.');return}
  HF.on=true;HF.paused=false;HF.rate=1;HF.ok=0;HF.tot=0;wake();const my=++HF.sess;try{const v=synth.getVoices().filter(x=>/^de/i.test(x.lang));VOICE2=v.find(x=>x!==VOICE)||null}catch(e){}
- await say('Willkommen bei Hören und Nachsprechen. Ich spiele Gespräche aus dem Berufsalltag vor. Wenn Sie an der Reihe sind, höre ich den Satz vor, sage „wiederholen“, und nach dem Signalton sprechen Sie nach. Mit „nochmal“ hören Sie Ihren Satz erneut.'+(m==='tap'?' Tippen Sie vor jedem Nachsprechen auf den Bildschirm.':''));
+ await say('Willkommen bei Hören und Nachsprechen! Befehle: nochmal, langsamer, Pause, Stopp.'+(m==='tap'?' Vor dem Nachsprechen auf den Bildschirm tippen.':''));
  if(!await hnCategory(my))return;
  let c=await hnOffer(my);
  while(c&&HF.on&&HF.sess===my){await hnRun(c,my);if(!HF.on||HF.sess!==my)return;
   let nextC=null;
   for(let tries=0;tries<3&&HF.on&&HF.sess===my;tries++){
-   await say('Möchten Sie das nächste Gespräch, dieses noch einmal oder eine andere Kategorie? Sagen Sie: nächstes, noch einmal oder Kategorie.');
+   await say('Nächstes, noch einmal oder Kategorie?');
    if(HF.paused){await waitPaused();tries--;continue}
    const t=await listen({silence:1200,max:7000});const n=' '+nz(t)+' ',cm=cmdOf(t);
    if(cm==='stop'){hfStop();return}if(cm==='pause'){await hfPause();tries--;continue}
