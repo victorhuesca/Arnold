@@ -63,6 +63,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   </div>
   <button class="go" id="goToday">Jetzt trainieren<small>15 Aufgaben aus allen Themen, Niveau B2 bis C2 im Wechsel</small></button>
   <button class="go hfgo" id="goHF">Mix freihändig<small>Nur mit der Stimme: hören, antworten, korrigiert werden – ohne auf den Bildschirm zu schauen</small></button>
+  <button class="go hfgo" id="goHN" style="background:#2f3b52">Hören und Nachsprechen<small>100 Gespräche aus dem Berufsalltag, C1–C2: zuhören und Ihre Sätze nachsprechen</small></button>
   <button id="goMic" style="color:#fff;text-decoration:underline;padding:12px 4px 0;min-height:44px;font-size:14px">Mikrofon testen – sehen, was die Spracherkennung versteht</button>
 </div></header>
 
@@ -940,6 +941,1516 @@ feh:[['B2','Stellen Sie sich vor: Name, Alter, Herkunft, Beruf und seit wann Sie
 ['B2','Erzählen Sie, wie Sie Deutsch gelernt haben.','Zuerst habe ich einen Kurs an einer Sprachschule besucht. Danach habe ich vor allem bei der Arbeit und im Alltag gelernt. Außerdem höre ich deutsche Podcasts und lese jeden Tag die Zeitung.'],
 ['C2','Welche Rolle spielt Sprache für die Integration im Berufsleben? Begründen Sie Ihre Sicht.','Sprache ist meiner Meinung nach der Schlüssel zur Integration im Berufsleben. Wer sie gut beherrscht, kann nicht nur fachlich mitreden, sondern versteht auch die informellen Codes, den Humor und die ungeschriebenen Regeln im Team. Gleichzeitig sollten Unternehmen anerkennen, dass Mehrsprachigkeit eine Ressource ist und kein Defizit.']]};
 
+const CONV1=`
+#1|kunde|umbau|Erstgespräch: Altbauwohnung für eine Familie
+@Sie sind Architekt. Frau Berger hat eine Altbauwohnung gekauft und möchte sie für ihre Familie umbauen.
+P:Guten Tag! Schön, dass Sie Zeit haben. Wir haben die Wohnung vor zwei Wochen gekauft und wissen ehrlich gesagt nicht, wo wir anfangen sollen.
+A:Gerne. Erzählen Sie mir zunächst, wer in der Wohnung leben wird und wie Ihr Alltag aussieht.
+P:Wir sind zu viert, mein Mann und ich arbeiten beide teilweise von zu Hause, und die Kinder sind sieben und zehn.
+A:Dann brauchen Sie neben zwei Kinderzimmern idealerweise einen ruhigen Arbeitsplatz, der sich bei Bedarf abtrennen lässt.
+P:Genau. Und die Küche ist momentan winzig und völlig vom Wohnzimmer getrennt.
+A:Eine offene Küche mit Essbereich wäre denkbar, sofern die Trennwand nicht tragend ist. Das muss ich vor Ort prüfen.
+P:Wie gehen wir denn jetzt am besten vor?
+A:Als Erstes erstelle ich eine Bestandsaufnahme mit allen Maßen, danach arbeite ich zwei bis drei Grundrissvarianten aus.
+P:Und wann könnten wir mit den Varianten rechnen?
+A:Wenn Sie mir die vorhandenen Pläne schicken, kann ich Ihnen die Varianten in etwa drei Wochen präsentieren.
+P:Das klingt gut. Was kostet uns das?
+A:Ich schicke Ihnen bis Freitag ein schriftliches Honorarangebot, gegliedert nach Leistungsphasen.
+
+#2|kunde|umbau|Tragende Wand entfernen?
+@Sie sind Architektin. Herr Novak möchte zwischen Küche und Wohnzimmer eine Wand entfernen lassen.
+P:Ich habe mir das genau überlegt: Diese Wand muss weg, dann hätten wir endlich einen großen, hellen Raum.
+A:Ich verstehe den Wunsch gut, allerdings handelt es sich hier um eine tragende Mittelmauer.
+P:Heißt das, es ist unmöglich?
+A:Unmöglich nicht, aber wir bräuchten einen Stahlträger, den der Statiker dimensionieren muss.
+P:Und was bedeutet das für die Kosten und den Zeitplan?
+A:Mit Statik, Abstützung und Ausführung sollten Sie mit mehreren tausend Euro Mehrkosten und rund zwei Wochen Verzögerung rechnen.
+P:Hm. Gibt es keine einfachere Lösung?
+A:Wir könnten statt der ganzen Wand eine großzügige Öffnung von etwa zwei Metern planen; das wäre deutlich günstiger.
+P:Würde der Raum dann trotzdem offen wirken?
+A:Ja, die Sichtbeziehung wäre gegeben, und die verbleibenden Wandstücke bieten sogar Platz für Einbauschränke.
+P:Brauchen wir dafür eine Genehmigung?
+A:In einem Wohnungseigentumsobjekt brauchen wir in jedem Fall die Zustimmung der Eigentümer, möglicherweise auch eine Bauanzeige.
+
+#3|kunde|innen|Lichtkonzept für das Wohnzimmer
+@Sie sind Innenarchitekt. Frau Lindner findet ihr Wohnzimmer abends ungemütlich.
+P:Sobald es dunkel wird, fühlt sich der Raum irgendwie kalt und leer an. Dabei haben wir eine große Deckenleuchte.
+A:Genau da liegt vermutlich das Problem: Eine einzige zentrale Lichtquelle erzeugt ein sehr flaches, gleichförmiges Licht.
+P:Was würden Sie stattdessen vorschlagen?
+A:Ich würde mit drei Ebenen arbeiten: einer dezenten Grundbeleuchtung, gezieltem Zonenlicht und einigen Akzenten.
+P:Was meinen Sie mit Akzenten?
+A:Zum Beispiel ein Streiflicht auf die Ziegelwand oder eine kleine Leuchte im Regal, die Ihre Bücher in Szene setzt.
+P:Und welche Lichtfarbe wäre angenehm?
+A:Für den Wohnbereich empfehle ich warmweißes Licht mit etwa 2700 Kelvin, idealerweise dimmbar.
+P:Müssen wir dafür die Decke aufstemmen?
+A:Nicht unbedingt. Vieles lässt sich mit Steh- und Tischleuchten sowie Akku-Leuchten lösen, ganz ohne Stemmarbeiten.
+P:Das wäre mir sehr recht.
+A:Dann erstelle ich Ihnen ein kurzes Lichtkonzept mit konkreten Produktvorschlägen und einer Kostenschätzung.
+
+#4|kunde|innen|Materialwahl für die Küche
+@Sie sind Innenarchitektin. Das Ehepaar Hofer kann sich nicht zwischen zwei Küchenvarianten entscheiden.
+P:Mein Mann will unbedingt eine Arbeitsplatte aus Naturstein, ich finde Holz viel wärmer.
+A:Beides hat seine Berechtigung. Naturstein ist extrem robust und hitzebeständig, Holz dagegen wirkt wohnlicher, braucht aber mehr Pflege.
+P:Wie viel mehr Pflege denn?
+A:Eine geölte Holzplatte sollte man etwa zweimal im Jahr nachbehandeln, und an der Spüle muss man auf Wasser achten.
+P:Gibt es keinen Kompromiss?
+A:Durchaus. Man könnte im Spül- und Kochbereich Naturstein einsetzen und die Kücheninsel mit einer Eichenplatte ausführen.
+P:Passt das optisch zusammen?
+A:Wenn wir einen ruhigen, hellen Stein mit feiner Struktur wählen, harmoniert er sehr gut mit geölter Eiche.
+P:Und die Fronten?
+A:Ich würde matte, grifflose Fronten in einem gebrochenen Weiß vorschlagen; so bleibt die Materialität der Platten im Vordergrund.
+P:Können wir uns die Muster irgendwo ansehen?
+A:Ja, ich vereinbare einen Bemusterungstermin beim Küchenstudio, dann sehen Sie alles nebeneinander im Tageslicht.
+
+#5|kunde|kosten|Das Honorarangebot erklären
+@Sie sind Architekt. Herr Schuster hat Ihr Honorarangebot erhalten und hat Fragen.
+P:Ich habe Ihr Angebot gelesen. Ehrlich gesagt hatte ich mit einem niedrigeren Betrag gerechnet.
+A:Das verstehe ich. Darf ich Ihnen kurz erläutern, welche Leistungen darin enthalten sind?
+P:Bitte, ja.
+A:Das Angebot umfasst die Bestandsaufnahme, den Entwurf, die Einreichung bei der Behörde sowie die Ausschreibung der Bauleistungen.
+P:Brauche ich die Ausschreibung wirklich? Ich kenne einen Baumeister.
+A:Eine Ausschreibung verschafft Ihnen vergleichbare Angebote; erfahrungsgemäß spart das oft mehr, als sie kostet.
+P:Und die örtliche Bauaufsicht? Die steht als Option drin.
+A:Richtig. Damit kontrolliere ich die Ausführung, prüfe die Rechnungen und begleite die Abnahme.
+P:Könnten wir das vielleicht später entscheiden?
+A:Selbstverständlich. Wir beauftragen zunächst nur die Planung und vereinbaren die Bauaufsicht vor Baubeginn gesondert.
+P:Das klingt fair. Und wie wird abgerechnet?
+A:Nach Abschluss jeder Leistungsphase stelle ich eine Teilrechnung, sodass Sie jederzeit den Überblick behalten.
+
+#6|kunde|kosten|Budgetüberschreitung durch Sonderwünsche
+@Sie sind Architektin. Frau Wagner ist erschrocken über die aktualisierte Kostenschätzung.
+P:Wie kann es sein, dass wir plötzlich fünfzehn Prozent über dem Budget liegen?
+A:Ich habe die Abweichungen genau aufgeschlüsselt; der Großteil geht auf die Änderungen der letzten Wochen zurück.
+P:Welche Änderungen meinen Sie?
+A:Vor allem die bodengleiche Dusche, das Fischgrätparkett und die zusätzlichen Einbauschränke im Vorraum.
+P:Das waren doch nur Kleinigkeiten.
+A:Einzeln betrachtet ja, in Summe ergeben sie aber rund achtzehntausend Euro Mehrkosten.
+P:Und was schlagen Sie jetzt vor?
+A:Wir sollten gemeinsam priorisieren: Was ist Ihnen wirklich wichtig, und worauf könnten Sie gegebenenfalls verzichten?
+P:Auf das Fischgrätparkett möchte ich eigentlich nicht verzichten.
+A:Dann könnten wir beim Vorraum mit einer einfacheren Garderobe arbeiten und die Schränke später ergänzen.
+P:Wie viel würde das bringen?
+A:Damit lägen wir wieder knapp unter dem ursprünglichen Budget. Ich schicke Ihnen beide Varianten schriftlich zum Vergleich.
+
+#7|kunde|konflikt|Unzufrieden mit der Fliesenfarbe
+@Sie sind Innenarchitekt. Herr Gruber ruft verärgert von der Baustelle an.
+P:Die Fliesen im Bad sind viel dunkler als das Muster, das wir ausgesucht haben! So habe ich mir das nicht vorgestellt.
+A:Das tut mir leid, ich verstehe Ihren Ärger. Lassen Sie uns zunächst klären, ob tatsächlich die falsche Fliese geliefert wurde.
+P:Wie wollen Sie das feststellen?
+A:Ich vergleiche die Artikelnummer und die Chargennummer auf den Kartons mit unserer Bestellung.
+P:Und wenn es die richtige Fliese ist?
+A:Dann kann es an der Charge liegen; Farbabweichungen zwischen Produktionschargen kommen bei Keramik leider vor.
+P:Das ist für mich keine Entschuldigung.
+A:Natürlich nicht. Ich bitte die Firma, die Verlegung sofort zu unterbrechen, bis wir die Sache geklärt haben.
+P:Und was passiert mit den bereits verlegten Fliesen?
+A:Wenn die Lieferung nicht dem bemusterten Produkt entspricht, ist das ein Mangel, und die Firma muss auf eigene Kosten tauschen.
+P:Wann wissen Sie Bescheid?
+A:Ich bin heute Nachmittag auf der Baustelle und rufe Sie spätestens um fünf Uhr zurück.
+
+#8|kunde|konflikt|Verzögerung der Übergabe
+@Sie sind Architektin. Familie Steiner wollte nächste Woche einziehen, doch die Wohnung ist nicht fertig.
+P:Wir haben unsere alte Wohnung schon gekündigt! Sie hatten uns den Fünfzehnten fest zugesagt.
+A:Ich weiß, und es tut mir aufrichtig leid. Ich möchte Ihnen offen erklären, wie es zu der Verzögerung gekommen ist.
+P:Da bin ich gespannt.
+A:Beim Öffnen der Wand im Bad ist ein schadhafter Steigstrang zum Vorschein gekommen, der dringend erneuert werden musste.
+P:Konnte man das nicht vorher wissen?
+A:Der Strang war in den Bestandsplänen nicht eingezeichnet und ohne Öffnung der Wand nicht erkennbar.
+P:Und wie lange dauert es jetzt noch?
+A:Realistisch zehn Werktage. Ich habe die Firmen gebeten, parallel zu arbeiten, um keine weitere Zeit zu verlieren.
+P:Wir stehen dann aber auf der Straße.
+A:Ich kläre mit der Hausverwaltung, ob die Küche und ein Zimmer vorab benutzbar gemacht werden können.
+P:Wer zahlt eigentlich die Mehrkosten?
+A:Die Erneuerung des Strangs ist eine notwendige Leistung; ich lege Ihnen den Nachtrag erst nach genauer Prüfung zur Freigabe vor.
+
+#9|kunde|baustelle|Baustellenbesuch mit der Kundin
+@Sie sind Architekt. Sie gehen mit Frau Aigner durch ihre Wohnung im Rohbauzustand.
+P:Ehrlich gesagt erkenne ich hier noch gar nichts. Wo kommt denn die Küche hin?
+A:Genau an diese Wand. Die Anschlüsse für Wasser und Abfluss sehen Sie hier unten bereits vorbereitet.
+P:Ah, verstehe. Und warum ist der Boden so uneben?
+A:Das ist die Rohdecke. Darauf kommen noch die Trittschalldämmung, der Estrich und schließlich das Parkett.
+P:Wie hoch wird das Ganze dann?
+A:Insgesamt etwa zwölf Zentimeter. Deshalb sind die Türöffnungen auch höher, als Sie es vielleicht erwarten.
+P:Ich dachte, die Steckdosen im Schlafzimmer kämen auf beide Seiten des Bettes.
+A:Das ist auch so geplant. Der Elektriker hat erst die Leerrohre verlegt; die Dosen setzt er nächste Woche.
+P:Gut, dass ich gefragt habe.
+A:Fragen Sie ruhig jederzeit. Ich schlage vor, wir markieren gleich gemeinsam die Positionen mit Kreide.
+P:Wann kann ich die Fliesen sehen?
+A:Die Lieferung ist für Donnerstag angekündigt; ich schicke Ihnen Fotos, sobald sie auf der Baustelle sind.
+
+#10|kunde|umbau|Das Bad verlegen
+@Sie sind Architektin. Herr Kaiser möchte das Bad an die Fensterseite verlegen.
+P:Ein Bad mit Fenster wäre ein Traum. Können wir es nicht einfach ins kleine Zimmer verlegen?
+A:Grundsätzlich ja, allerdings müssen wir den Abstand zum Steigstrang berücksichtigen.
+P:Warum ist das so wichtig?
+A:Das Abwasser braucht ein ausreichendes Gefälle; je weiter das Bad vom Strang entfernt ist, desto höher muss der Boden werden.
+P:Wie viel höher?
+A:Bei rund sechs Metern Entfernung bräuchten wir ein Podest von etwa fünfzehn Zentimetern.
+P:Das wäre mir eigentlich egal.
+A:Dann müssen wir aber auf die Barrierefreiheit verzichten und auf die Raumhöhe achten, die im Altbau zum Glück großzügig ist.
+P:Gibt es Alternativen zum Podest?
+A:Eine Hebeanlage wäre technisch möglich, ich rate aber wegen Wartung und Geräuschentwicklung eher davon ab.
+P:Und die Nachbarn unten?
+A:Die Abdichtung und der Trittschall müssen besonders sorgfältig ausgeführt werden; das plane ich gemeinsam mit dem Installateur.
+
+#11|kunde|innen|Ein barrierefreies Bad für die Eltern
+@Sie sind Innenarchitekt. Frau Pichler möchte das Bad so umbauen, dass ihre Eltern es nutzen können.
+P:Meine Eltern ziehen zu uns, und mein Vater geht inzwischen mit dem Rollator. Was müssen wir beachten?
+A:Wichtig sind vor allem ausreichende Bewegungsflächen, eine bodengleiche Dusche und gut erreichbare Haltegriffe.
+P:Wie viel Platz braucht man denn?
+A:Für einen Rollator sollten wir vor den Sanitärobjekten eine freie Fläche von etwa 1,20 mal 1,20 Metern einplanen.
+P:Unser Bad ist ziemlich klein.
+A:Wenn wir die Badewanne entfernen und die Tür nach außen aufgehen lassen, gewinnen wir die nötige Fläche.
+P:Sieht ein barrierefreies Bad nicht schnell wie im Krankenhaus aus?
+A:Keineswegs. Mit hochwertigen Griffen, warmen Farben und guter Beleuchtung wirkt es ganz selbstverständlich.
+P:Und der Boden? Ich habe Angst, dass jemand ausrutscht.
+A:Wir wählen eine rutschhemmende Fliese und führen sie bis in die Dusche durch, ohne Kante und ohne Duschtasse.
+P:Gibt es dafür eigentlich Förderungen?
+A:Das ist je nach Bundesland unterschiedlich; ich empfehle, das vor der Beauftragung bei der Förderstelle abzuklären.
+
+#12|kunde|baustelle|Information vor Baubeginn
+@Sie sind Architektin. Herr Brunner wohnt während des Umbaus weiter im Haus und möchte wissen, was auf ihn zukommt.
+P:Wir bleiben ja während der Bauzeit im Obergeschoß. Wie schlimm wird das?
+A:Ich will ehrlich sein: In den ersten zwei Wochen mit den Abbrucharbeiten wird es laut und staubig.
+P:Kann man den Staub irgendwie eindämmen?
+A:Ja, wir trennen den Baubereich mit Staubschutzwänden ab und lassen regelmäßig absaugen.
+P:Zu welchen Zeiten wird gearbeitet?
+A:In der Regel von sieben bis siebzehn Uhr, an Wochenenden wird nicht gearbeitet.
+P:Und wenn ich etwas zu bemängeln habe?
+A:Dann wenden Sie sich bitte direkt an mich, nicht an die Handwerker; so vermeiden wir Missverständnisse.
+P:Wie oft sind Sie selbst vor Ort?
+A:Mindestens einmal pro Woche zur Baubesprechung, bei kritischen Arbeiten auch öfter.
+P:Bekommen wir einen Zeitplan?
+A:Selbstverständlich. Ich schicke Ihnen einen Bauzeitplan und informiere Sie rechtzeitig über besonders laute Arbeiten.
+
+#13|bauherr|kosten|Kostenschätzung für eine Wohnanlage präsentieren
+@Sie sind Architekt. Sie präsentieren dem Projektentwickler Herrn Doppler die Kostenschätzung einer Wohnanlage.
+P:Bevor wir ins Detail gehen: Wo liegen wir pro Quadratmeter Nutzfläche?
+A:Nach derzeitigem Planungsstand liegen wir bei rund 2.900 Euro netto pro Quadratmeter Nutzfläche.
+P:Das ist mehr, als wir kalkuliert haben.
+A:Der Hauptgrund ist die Tiefgarage; durch den hohen Grundwasserspiegel ist eine aufwendige Wasserhaltung erforderlich.
+P:Lässt sich die Tiefgarage verkleinern?
+A:Nur, wenn die Behörde eine Reduktion der Stellplätze akzeptiert, etwa im Gegenzug für ein Mobilitätskonzept.
+P:Was würde das bringen?
+A:Ein Untergeschoß weniger würde die Baukosten um schätzungsweise sechs bis acht Prozent senken.
+P:Das sollten wir prüfen.
+A:Ich schlage vor, vorab ein informelles Gespräch mit der Baupolizei zu führen, bevor wir die Planung umstellen.
+P:Wie belastbar ist die Schätzung insgesamt?
+A:In dieser Phase rechnen wir mit einer Genauigkeit von plus minus fünfzehn Prozent; mit der Ausführungsplanung wird sie präziser.
+
+#14|bauherr|kosten|Einsparungen ohne Qualitätsverlust
+@Sie sind Architektin. Die Bauherrin, Frau Reiter, verlangt Einsparungen von zehn Prozent.
+P:Wir müssen zehn Prozent einsparen, sonst rechnet sich das Projekt nicht. Wo sehen Sie Potenzial?
+A:Das größte Potenzial liegt in der Gebäudeform; ein kompakterer Baukörper reduziert die teure Fassadenfläche erheblich.
+P:Am Entwurf möchte ich ungern etwas ändern.
+A:Dann sollten wir die Ausbaustandards überprüfen, ohne die Qualität der Wohnungen spürbar zu mindern.
+P:Woran denken Sie konkret?
+A:Etwa an standardisierte Fenstergrößen, durchgehend gleiche Bodenbeläge und übereinanderliegende Nassräume.
+P:Bringt das wirklich so viel?
+A:In Summe rechne ich mit vier bis fünf Prozent; den Rest müssten wir über die Haustechnik und die Tiefgarage hereinholen.
+P:Und die Qualität bleibt?
+A:Die Wohnqualität bleibt erhalten; verzichten würden wir lediglich auf Elemente, die der Nutzer kaum wahrnimmt.
+P:Bis wann haben Sie konkrete Zahlen?
+A:Ich erstelle bis Ende nächster Woche eine Liste aller Maßnahmen mit Einsparpotenzial und Auswirkungen.
+
+#15|bauherr|baustelle|Terminverzug beim Rohbau
+@Sie sind Architekt. Der Investor, Herr Leitner, erkundigt sich nach dem Baufortschritt.
+P:Mir wurde zugetragen, dass der Rohbau hinter dem Zeitplan liegt. Stimmt das?
+A:Ja, wir liegen derzeit etwa drei Wochen zurück, hauptsächlich wegen der langen Frostperiode im Jänner.
+P:Drei Wochen sind viel. Was unternehmen Sie dagegen?
+A:Die Baufirma hat zugesagt, ab sofort mit einer zweiten Partie zu arbeiten und samstags zu betonieren.
+P:Reicht das, um den Verzug aufzuholen?
+A:Bis zur Fertigstellung des Rohbaus können wir voraussichtlich zwei der drei Wochen aufholen.
+P:Und die dritte Woche?
+A:Die versuchen wir im Ausbau wettzumachen, indem einzelne Gewerke früher und überlappend beginnen.
+P:Wer trägt die Kosten für die Beschleunigung?
+A:Witterungsbedingte Verzögerungen sind vertraglich geregelt; ich prüfe gerade, ob die Firma Anspruch auf Mehrkosten hat.
+P:Halten Sie mich bitte auf dem Laufenden.
+A:Selbstverständlich. Ich schicke Ihnen ab jetzt jeden Freitag einen kurzen Bericht zum Terminstand.
+
+#16|bauherr|umbau|Dachgeschoßausbau: Lohnt sich das?
+@Sie sind Architektin. Herr Fuchs besitzt ein Zinshaus und überlegt, das Dachgeschoß auszubauen.
+P:Ich überlege, den Dachboden auszubauen. Rechnet sich das überhaupt?
+A:In dieser Lage durchaus, sofern sich zwei oder drei Wohnungen mit ausreichender Fläche realisieren lassen.
+P:Was sind die größten Kostenfaktoren?
+A:Vor allem die Statik des Dachstuhls, der Brandschutz und gegebenenfalls ein neuer Lift.
+P:Ein Lift ist doch nicht zwingend, oder?
+A:Bei einem Ausbau oberhalb einer bestimmten Geschoßanzahl verlangt die Bauordnung in der Regel einen Lift.
+P:Und wie lange würde das Verfahren dauern?
+A:Mit Planung und Bewilligung sollten Sie realistisch mit neun bis zwölf Monaten rechnen.
+P:Was ist mit den Mietern im Haus?
+A:Die werden durch Lärm und eingeschränkte Zugänge belastet sein; eine frühzeitige Information ist unbedingt zu empfehlen.
+P:Was wäre der nächste Schritt?
+A:Ich würde mit einer Machbarkeitsstudie beginnen, die Flächen, Kosten und mögliche Erlöse gegenüberstellt.
+
+#17|bauherr|innen|Eine Musterwohnung ausstatten
+@Sie sind Innenarchitekt. Der Bauträger möchte eine Musterwohnung für den Verkauf einrichten lassen.
+P:Die Musterwohnung soll Käufer überzeugen. Was ist dabei am wichtigsten?
+A:Die Käufer müssen sich vorstellen können, dort zu leben; die Einrichtung sollte daher wohnlich, aber nicht zu persönlich sein.
+P:Welchen Stil empfehlen Sie?
+A:Einen zeitlosen, hellen Stil mit natürlichen Materialien und wenigen kräftigen Akzenten.
+P:Sollen wir die Standardausstattung zeigen oder die Sonderausstattung?
+A:Ich würde klar den Standard zeigen und Upgrades nur gezielt markieren, damit keine falschen Erwartungen entstehen.
+P:Das ist ein guter Punkt.
+A:Außerdem sollten die Möbel die Raumgrößen ehrlich wiedergeben; zu kleine Möbel wirken auf Dauer unglaubwürdig.
+P:Und das Licht?
+A:Das Licht entscheidet über die Stimmung. Wir planen warmweiße, dimmbare Leuchten und betonen die Tageslichtqualität.
+P:Wie hoch sollte das Budget sein?
+A:Für eine Dreizimmerwohnung würde ich mit einem mittleren fünfstelligen Betrag rechnen; ein Teil der Möbel lässt sich später wiederverwenden.
+
+#18|bauherr|konflikt|Die Nachtragsforderung der Baufirma
+@Sie sind Architektin. Der Bauherr, Herr Weber, ist empört über eine Nachtragsforderung.
+P:Die Baufirma verlangt vierzigtausend Euro zusätzlich! Das zahle ich keinesfalls.
+A:Ich verstehe Ihre Reaktion. Bevor wir entscheiden, prüfe ich den Nachtrag Position für Position.
+P:Worauf stützt die Firma ihre Forderung?
+A:Sie argumentiert, die Bodenverhältnisse seien schlechter als im Gutachten angegeben, weshalb zusätzliche Bohrpfähle nötig waren.
+P:Ist da etwas dran?
+A:Teilweise. Die Pfähle waren tatsächlich erforderlich, aber die angesetzten Einheitspreise erscheinen mir deutlich überhöht.
+P:Was schlagen Sie vor?
+A:Ich würde die Notwendigkeit anerkennen, die Preise aber auf Basis der Angebotskalkulation neu verhandeln.
+P:Und wenn die Firma nicht nachgibt?
+A:Dann sollten wir einen Sachverständigen beiziehen; ein Rechtsstreit wäre für beide Seiten teurer.
+P:Gut, verhandeln Sie.
+A:Ich lade die Firma für nächste Woche ein und berichte Ihnen danach schriftlich über das Ergebnis.
+
+#19|bauherr|konflikt|Änderungswünsche kurz vor der Einreichung
+@Sie sind Architekt. Zwei Tage vor der Einreichung möchte der Bauherr den Grundriss ändern.
+P:Ich habe mit einem Makler gesprochen. Wir sollten statt Dreizimmerwohnungen lieber kleinere Einheiten anbieten.
+A:Das ist eine grundlegende Änderung. Ich muss offen sagen, dass wir den Einreichtermin dann nicht halten können.
+P:Wie viel Zeit bräuchten Sie?
+A:Für die Umplanung der Grundrisse, der Haustechnik und des Brandschutzes rechne ich mit mindestens vier Wochen.
+P:Das ist zu lang.
+A:Alternativ könnten wir wie geplant einreichen und die Änderung später als Planwechsel nachreichen.
+P:Hat das Nachteile?
+A:Es entstehen zusätzliche Planungs- und Behördenkosten, und die Bewilligung des Planwechsels verzögert gegebenenfalls den Baubeginn.
+P:Was würden Sie mir raten?
+A:Wenn die Marktanalyse eindeutig ist, würde ich jetzt umplanen; ein Planwechsel ist auf Dauer aufwendiger.
+P:Ich denke darüber nach.
+A:Bitte geben Sie mir bis morgen Mittag Bescheid, damit ich das Team entsprechend einteilen kann.
+
+#20|bauherr|baustelle|Generalunternehmer oder Einzelvergabe?
+@Sie sind Architektin. Frau Holzer will entscheiden, wie die Bauleistungen vergeben werden.
+P:Ich höre ständig, ein Generalunternehmer sei einfacher. Was meinen Sie?
+A:Ein Generalunternehmer bietet Ihnen einen einzigen Vertragspartner und meist einen Pauschalpreis, das reduziert Ihr Risiko.
+P:Klingt doch ideal.
+A:Der Nachteil ist, dass Sie für diese Sicherheit einen Aufschlag bezahlen und weniger Einfluss auf die Subunternehmer haben.
+P:Und bei der Einzelvergabe?
+A:Da beauftragen Sie jedes Gewerk einzeln; das ist oft günstiger, erfordert aber eine intensivere Koordination.
+P:Wer übernimmt diese Koordination?
+A:Das wäre Aufgabe der örtlichen Bauaufsicht, also in diesem Fall unseres Büros.
+P:Was ist bei meinem Projekt sinnvoller?
+A:Bei einem überschaubaren Wohnbau mit klarer Planung halte ich die Einzelvergabe für wirtschaftlich vorteilhaft.
+P:Und wenn etwas schiefgeht?
+A:Dann ist die Haftung auf mehrere Firmen verteilt; deshalb ist eine lückenlose Dokumentation auf der Baustelle so wichtig.
+`;
+
+const CONV2=`
+#21|bauherr|kosten|Pönale und Bonus im Bauvertrag
+@Sie sind Architekt. Der Bauherr, Herr Lang, möchte den Bauvertrag strenger gestalten.
+P:Ich will eine hohe Pönale im Vertrag, damit die Firma endlich pünktlich arbeitet.
+A:Eine Pönale ist sinnvoll, sie sollte aber angemessen sein, sonst kalkulieren die Firmen das Risiko einfach in den Preis ein.
+P:Was halten Sie für angemessen?
+A:Üblich ist ein kleiner Prozentsatz der Auftragssumme pro Verzugstag, mit einer Obergrenze von einigen Prozent.
+P:Und wenn die Firma früher fertig wird?
+A:Dann könnten wir zusätzlich einen Bonus vereinbaren; das motiviert oft stärker als jede Strafe.
+P:Ein Bonus kostet mich aber Geld.
+A:Nur wenn Sie davon profitieren, etwa weil Sie die Wohnungen früher vermieten können.
+P:Das leuchtet ein.
+A:Wichtig ist außerdem, die Zwischentermine klar zu definieren, damit Verzögerungen frühzeitig erkennbar werden.
+P:Wer formuliert diese Vertragsklauseln?
+A:Ich bereite die technischen Termine vor, die rechtliche Formulierung sollte aber Ihr Anwalt prüfen.
+
+#22|bauherr|umbau|Nachverdichtung im Bestand
+@Sie sind Architektin. Eine Wohnbaugenossenschaft möchte eine Siedlung aus den Sechzigerjahren nachverdichten.
+P:Wir möchten auf unserem Grundstück zusätzliche Wohnungen schaffen. Wo sehen Sie Möglichkeiten?
+A:Grundsätzlich gibt es drei Ansätze: Aufstockung der bestehenden Gebäude, Zubauten oder ergänzende Neubauten auf freien Flächen.
+P:Was wäre am verträglichsten für die Bewohner?
+A:Eine Aufstockung in Holzbauweise; sie ist leicht, schnell montiert und verursacht vergleichsweise wenig Baulärm.
+P:Hält die bestehende Struktur das aus?
+A:Das muss der Statiker prüfen. Bei Gebäuden dieser Zeit sind die Tragreserven allerdings häufig begrenzt.
+P:Und die Freiflächen? Die Bewohner hängen an ihren Grünflächen.
+A:Genau deshalb sollten wir die Bewohner frühzeitig einbinden und die Qualität der verbleibenden Freiräume sogar verbessern.
+P:Wie stellen Sie sich das vor?
+A:Etwa durch einen Workshop, in dem wir verschiedene Varianten zeigen und die Wünsche der Bewohner aufnehmen.
+P:Was ist der erste Schritt?
+A:Eine Bestandsanalyse mit Statik, Haustechnik und den baurechtlichen Möglichkeiten laut Bebauungsplan.
+
+#23|bauherr|innen|Die Gestaltung der Eingangshalle
+@Sie sind Innenarchitekt. Der Bauherr eines Bürogebäudes ist mit dem Entwurf der Eingangshalle unzufrieden.
+P:Die Lobby wirkt auf mich zu kühl. Unsere Mieter sollen sich hier willkommen fühlen.
+A:Das verstehe ich. Der Sichtbeton und die großen Glasflächen erzeugen tatsächlich eine eher strenge Atmosphäre.
+P:Was könnte man ändern, ohne alles neu zu planen?
+A:Wir könnten mit Holz an der Rückwand und einem textilen Bodenbelag im Wartebereich deutlich Wärme schaffen.
+P:Und die Akustik? Im Moment hallt es furchtbar.
+A:Dafür würde ich Akustikpaneele in die Decke integrieren; sie dämpfen den Nachhall und lassen sich gestalterisch einbinden.
+P:Wie steht es mit Pflanzen?
+A:Eine größere Pflanzeninsel würde den Raum gliedern und die Aufenthaltsqualität spürbar erhöhen.
+P:Das klingt teuer.
+A:Die Maßnahmen lassen sich schrittweise umsetzen; die Akustikdecke hätte für mich die höchste Priorität.
+P:Gut, zeigen Sie mir das bitte visualisiert.
+A:Ich bereite bis nächste Woche zwei Visualisierungen mit unterschiedlicher Materialität vor.
+
+#24|bauherr|konflikt|Kritik der Anrainer in der Presse
+@Sie sind Architektin. In der Lokalzeitung ist ein kritischer Artikel über Ihr Projekt erschienen.
+P:Haben Sie den Artikel gelesen? Die Anrainer behaupten, unser Projekt würde ihnen das Licht nehmen.
+A:Ja, ich habe ihn gelesen. Ich halte es für wichtig, sachlich und nicht defensiv zu reagieren.
+P:Was schlagen Sie konkret vor?
+A:Wir sollten eine Informationsveranstaltung organisieren und die Belichtungsstudie öffentlich zugänglich machen.
+P:Zeigt die Studie denn, dass die Vorwürfe falsch sind?
+A:Sie zeigt, dass die Verschattung im Winter für zwei Häuser zunimmt, aber im gesetzlich zulässigen Rahmen bleibt.
+P:Sollten wir das so offen sagen?
+A:Ich meine ja. Transparenz schafft Vertrauen, Beschönigungen würden die Lage nur verschärfen.
+P:Können wir den Anrainern irgendwie entgegenkommen?
+A:Wir könnten das oberste Geschoß an der Nordseite etwas zurückversetzen; das verbessert die Situation spürbar.
+P:Das kostet uns aber Fläche.
+A:Rund sechzig Quadratmeter, doch ein langwieriges Einspruchsverfahren käme Sie vermutlich deutlich teurer.
+
+#25|baufirma|baustelle|Die wöchentliche Baubesprechung
+@Sie sind Architekt und leiten die Baubesprechung. Der Polier, Herr Mayer, berichtet.
+P:Also, der Rohbau im dritten Stock ist fertig, wir fangen morgen mit dem vierten an.
+A:Sehr gut. Gibt es Probleme, die wir heute klären müssen?
+P:Ja, für die Aussparungen der Lüftung fehlen uns noch die freigegebenen Pläne.
+A:Die Haustechnik hat die Pläne gestern geschickt; ich gebe sie heute noch frei und schicke sie Ihnen.
+P:Außerdem sind die Fenster für das Erdgeschoß noch nicht bestellt.
+A:Das ist kritisch. Ich kläre mit dem Fensterbauer, ob die Lieferzeit noch zu unserem Bauzeitplan passt.
+P:Und die Baustellenzufahrt ist ab nächster Woche wegen Kanalarbeiten gesperrt.
+A:Dann brauchen wir eine Ausweichzufahrt. Ich spreche noch heute mit dem Magistrat.
+P:Wann ist die nächste Besprechung?
+A:Wie immer nächsten Dienstag um acht. Ich verschicke das Protokoll bis morgen Mittag.
+P:Passt.
+A:Bitte melden Sie sich sofort, falls sich bei den Kanalarbeiten etwas ändert.
+
+#26|baufirma|baustelle|Die Bewehrungsabnahme
+@Sie sind Architektin. Sie prüfen gemeinsam mit dem Bauleiter die Bewehrung vor dem Betonieren.
+P:Wir wären so weit. Der Betonmischer ist für zwei Uhr bestellt.
+A:Bevor wir freigeben, möchte ich noch die Abstandhalter im Bereich der Stützen kontrollieren.
+P:Die sind überall gesetzt.
+A:Hier an der Ecke liegt die Bewehrung direkt auf der Schalung auf; so ist die Betondeckung nicht gewährleistet.
+P:Das richten wir sofort.
+A:Außerdem fehlen bei der Aussparung für den Schacht die Zulagestäbe laut Bewehrungsplan.
+P:Die wurden vergessen, das stimmt.
+A:Bitte ergänzen Sie diese, dann sehe ich mir die Stelle in einer Stunde noch einmal an.
+P:Und wenn es knapp wird mit dem Mischer?
+A:Dann verschieben wir lieber den Betoniertermin; ein Fehler in der Bewehrung lässt sich nachher nicht mehr beheben.
+P:Verstanden.
+A:Ich halte die Mängel und die Nachkontrolle im Protokoll fest und mache Fotos zur Dokumentation.
+
+#27|baufirma|konflikt|Mängel an der Fassade
+@Sie sind Architekt. Bei der Begehung zeigen Sie dem Bauleiter Mängel an der Fassade.
+P:Ich sehe ehrlich gesagt kein Problem. Die Fassade ist doch fertig.
+A:Schauen Sie bitte hier: Die Fugen der Fassadenplatten verlaufen nicht durchgehend, sie springen um mehrere Millimeter.
+P:Das ist im Rahmen der Toleranz.
+A:Laut Leistungsverzeichnis ist ein gleichmäßiges Fugenbild ausdrücklich vereinbart; diese Abweichungen sind deutlich sichtbar.
+P:Und was erwarten Sie jetzt?
+A:Die betroffenen Platten müssen neu ausgerichtet werden, insbesondere an der Straßenfassade.
+P:Das ist ein enormer Aufwand.
+A:Das ist mir bewusst, aber es handelt sich um einen klaren Mangel, den Sie im Rahmen der Gewährleistung beheben müssen.
+P:Bis wann?
+A:Ich setze Ihnen eine Frist von drei Wochen und halte das schriftlich fest.
+P:Und die Abnahme?
+A:Die Abnahme der Fassade erfolgt erst nach Behebung der Mängel; bis dahin behalten wir einen entsprechenden Betrag ein.
+
+#28|baufirma|konflikt|Unebenheiten im Estrich
+@Sie sind Architektin. Der Bodenleger hat Sie auf einen unebenen Estrich aufmerksam gemacht.
+P:Der Bodenleger sagt, er kann so nicht verlegen. Ich finde, er übertreibt.
+A:Ich habe die Ebenheit gestern mit der Messlatte geprüft; an mehreren Stellen liegen die Abweichungen über dem zulässigen Wert.
+P:Ein paar Millimeter, mehr nicht.
+A:Bei einem großformatigen Parkett sind schon wenige Millimeter problematisch, weil sich die Dielen sonst bewegen.
+P:Was sollen wir also tun?
+A:Die betroffenen Bereiche müssen gespachtelt oder geschliffen werden, bevor der Bodenleger beginnt.
+P:Wer bezahlt das?
+A:Da der Estrich nicht vertragsgemäß ausgeführt wurde, gehen die Kosten zu Lasten Ihrer Firma.
+P:Und wenn sich der Zeitplan dadurch verschiebt?
+A:Dann müssen wir die Folgegewerke umplanen; die Verantwortung für den Verzug liegt allerdings bei Ihnen.
+P:Na gut. Ich schicke morgen jemanden vorbei.
+A:Danke. Bitte informieren Sie mich, sobald die Nacharbeiten erledigt sind, dann messe ich noch einmal nach.
+
+#29|baufirma|kosten|Einen Nachtrag prüfen
+@Sie sind Architekt. Der Bauleiter möchte einen Nachtrag für zusätzliche Abbrucharbeiten besprechen.
+P:Wir haben Ihnen gestern den Nachtrag für den Abbruch geschickt. Wann wird der freigegeben?
+A:Ich habe ihn durchgesehen. Die Menge der Zwischenwände ist korrekt, die Entsorgungskosten sind aber zu hoch angesetzt.
+P:Wir mussten den Bauschutt sortenrein trennen.
+A:Das war bereits im ursprünglichen Leistungsverzeichnis enthalten und ist daher kein zusätzlicher Aufwand.
+P:Aber die Menge war viel größer als ausgeschrieben.
+A:Für die Mehrmenge erkenne ich den Einheitspreis aus dem Angebot an, nicht aber einen neuen Pauschalpreis.
+P:Das ist für uns nicht kostendeckend.
+A:Der Einheitspreis war Ihre Kalkulation; Mehrmengen sind auf dieser Basis abzurechnen.
+P:Können wir uns in der Mitte treffen?
+A:Ich schlage vor, Sie legen mir die tatsächlichen Wiegescheine der Deponie vor, dann rechnen wir nach Aufwand ab.
+P:Einverstanden.
+A:Sobald die Unterlagen da sind, prüfe ich sie und lege den korrigierten Nachtrag dem Bauherrn vor.
+
+#30|baufirma|kosten|Regiestunden ohne Freigabe
+@Sie sind Architektin. Auf der Rechnung finden Sie Regiestunden, die nie freigegeben wurden.
+P:Sie haben die Regiestunden auf unserer Rechnung gestrichen. Warum?
+A:Weil Regiearbeiten laut Vertrag nur nach vorheriger schriftlicher Anordnung durch die Bauaufsicht vergütet werden.
+P:Ihr Kollege hat das mündlich angeordnet.
+A:Davon habe ich keine Kenntnis, und es gibt auch keinen unterschriebenen Regiebericht.
+P:Die Arbeit wurde aber gemacht.
+A:Das bestreite ich nicht. Ich muss nur nachvollziehen können, welche Arbeiten wann und von wem ausgeführt wurden.
+P:Was brauchen Sie dafür?
+A:Bitte schicken Sie mir die Tagesberichte mit Datum, Namen und einer Beschreibung der Tätigkeiten.
+P:Und dann zahlen Sie?
+A:Wenn die Arbeiten nachvollziehbar und notwendig waren, schlage ich dem Bauherrn eine Vergütung vor.
+P:In Ordnung.
+A:Für die Zukunft gilt aber: keine Regiearbeiten ohne meine schriftliche Freigabe.
+
+#31|baufirma|innen|Die Ausführung der Einbaumöbel
+@Sie sind Innenarchitekt. Der Tischler hat Fragen zu den Detailplänen der Einbaumöbel.
+P:Bei den Einbauschränken im Schlafzimmer passt Ihr Plan nicht ganz zu den Maßen vor Ort.
+A:Das kann sein, die Wände im Altbau sind selten ganz gerade. Wie groß ist die Abweichung?
+P:Bis zu drei Zentimeter über die Höhe.
+A:Dann würde ich eine Passleiste zur Wand hin vorsehen, die Sie vor Ort anpassen können.
+P:Und die Fronten? Sollen die bis zur Decke gehen?
+A:Ja, raumhoch und grifflos, mit einer Schattenfuge oben, damit die Unebenheiten der Decke nicht auffallen.
+P:Mit welchem Beschlag?
+A:Mit Push-to-open-Beschlägen; bitte achten Sie darauf, dass die Fronten bündig mit der Wand abschließen.
+P:Die Innenausstattung ist im Plan nicht genau definiert.
+A:Die Kundin möchte zwei Kleiderstangen und vier verstellbare Fachböden; ich schicke Ihnen dazu ein ergänzendes Detail.
+P:Wann brauchen Sie das Aufmaß?
+A:Am besten diese Woche, damit wir die Fertigung vor den Feiertagen freigeben können.
+
+#32|baufirma|innen|Das Fugenbild der Fliesen
+@Sie sind Innenarchitektin. Der Fliesenleger möchte mit dem Verlegen beginnen.
+P:Ich würde einfach in der Ecke anfangen und durchverlegen. Passt das?
+A:Lieber nicht. Ich möchte, dass das Fugenbild auf die Achse des Waschtisches ausgerichtet ist.
+P:Dann habe ich an beiden Rändern geschnittene Fliesen.
+A:Das ist gewollt; symmetrische Randstücke wirken ruhiger als ein schmaler Streifen an einer Seite.
+P:Und die Wandfliesen?
+A:Die Fugen der Wand sollen exakt an die Bodenfugen anschließen, das ist mir besonders wichtig.
+P:Das ist aufwendiger.
+A:Ich weiß, deshalb haben wir das im Leistungsverzeichnis auch ausdrücklich beschrieben.
+P:Welche Fugenfarbe?
+A:Ein helles Grau, passend zur Fliese; bitte machen Sie vorher eine kleine Probefläche.
+P:Und an den Ecken? Silikon oder Profil?
+A:In den Innenecken Silikon im Farbton der Fuge, an den Außenecken eine Gehrung ohne sichtbares Profil.
+
+#33|baufirma|umbau|Überraschung beim Abbruch
+@Sie sind Architekt. Beim Abbruch der alten Decke hat der Polier etwas entdeckt.
+P:Sie müssen sich das ansehen. Unter dem Boden ist eine Holzbalkendecke, und einige Balkenköpfe sind morsch.
+A:Danke, dass Sie die Arbeiten sofort unterbrochen haben. Wie viele Balken sind betroffen?
+P:Mindestens drei, vor allem an der Außenwand.
+A:Das deutet auf eingedrungene Feuchtigkeit hin. Ich verständige gleich den Statiker.
+P:Können wir in der Zwischenzeit weiterarbeiten?
+A:In diesem Bereich bitte nicht; sichern Sie die Decke zusätzlich ab und sperren Sie den Raum.
+P:Was wird der Statiker vorschlagen?
+A:Vermutlich werden die Balkenköpfe mit Stahllaschen oder neuen Holzteilen verstärkt.
+P:Das verzögert alles.
+A:Ja, aber die Sicherheit hat Vorrang. Ich informiere auch den Bauherrn über die Situation und die möglichen Kosten.
+P:Soll ich Fotos machen?
+A:Ja, bitte dokumentieren Sie den Zustand genau, bevor irgendetwas verändert wird.
+
+#34|baufirma|umbau|Der Durchbruch in der tragenden Wand
+@Sie sind Architektin. Die Baufirma soll einen Durchbruch in einer tragenden Wand herstellen.
+P:Wir wollen morgen mit dem Durchbruch anfangen. Gibt es noch etwas zu beachten?
+A:Ja, bitte halten Sie sich genau an den Ablauf laut statischem Konzept, vor allem bei der Abstützung.
+P:Die Stützen stellen wir heute noch auf.
+A:Gut. Der Statiker möchte die Abstützung vor Beginn des Stemmens selbst abnehmen.
+P:Wann kommt er?
+A:Morgen um sieben. Erst nach seiner Freigabe dürfen Sie mit dem Abbruch beginnen.
+P:Der Stahlträger wird übermorgen geliefert.
+A:Bitte prüfen Sie bei der Lieferung das Profil und die Länge, bevor Sie den Träger einbauen.
+P:Und die Auflager?
+A:Die Auflager werden mit Quellmörtel kraftschlüssig untermauert, so wie im Detail dargestellt.
+P:Wann dürfen wir die Stützen entfernen?
+A:Erst wenn der Mörtel ausreichend ausgehärtet ist und der Statiker die Freigabe erteilt hat.
+
+#35|baufirma|baustelle|Die Winterbaustelle
+@Sie sind Architekt. Für die kommende Woche ist starker Frost angekündigt.
+P:Die Prognose sagt minus zehn Grad. Sollen wir das Betonieren verschieben?
+A:Welche Maßnahmen hätten Sie denn für den Frostschutz vorgesehen?
+P:Wir könnten mit beheizten Planen arbeiten und einen Beton mit Frostschutz verwenden.
+A:Das ist grundsätzlich möglich, allerdings muss die Frischbetontemperatur über mehrere Tage gesichert sein.
+P:Das schaffen wir mit Heizgeräten.
+A:Dann möchte ich ein schriftliches Konzept mit Temperaturprotokoll, das der Statiker vorab prüft.
+P:Und die Maurerarbeiten?
+A:Die würde ich bei diesen Temperaturen unterbrechen; frisches Mauerwerk darf nicht durchfrieren.
+P:Das kostet uns mehrere Tage.
+A:Witterungsbedingte Unterbrechungen sind im Bauvertrag berücksichtigt, wir verlängern die Frist entsprechend.
+P:Gut, ich schicke Ihnen das Konzept heute.
+A:Danke. Bitte dokumentieren Sie die Temperaturen täglich im Bautagebuch.
+
+#36|baufirma|konflikt|Sicherheitsmängel auf der Baustelle
+@Sie sind Architektin. Bei Ihrem Rundgang bemerken Sie gefährliche Situationen auf der Baustelle.
+P:Guten Morgen. Alles in Ordnung bei Ihnen?
+A:Leider nicht. Im dritten Stock fehlt an mehreren Deckenrändern die Absturzsicherung.
+P:Die wurde gestern für den Kran kurz entfernt.
+A:Dann muss sie sofort wieder angebracht werden, bevor dort weitergearbeitet wird.
+P:Wird erledigt.
+A:Außerdem tragen zwei Arbeiter auf dem Gerüst keinen Helm.
+P:Ich rede mit den Leuten.
+A:Bitte nehmen Sie das ernst. Bei einem Unfall stehen nicht nur Menschenleben, sondern auch Ihre Haftung auf dem Spiel.
+P:Natürlich. Kommt nicht wieder vor.
+A:Ich halte die Mängel im Protokoll fest und informiere den Baustellenkoordinator.
+P:Ist das wirklich nötig?
+A:Ja, das ist meine Pflicht. Ich komme morgen früh noch einmal vorbei, um die Umsetzung zu prüfen.
+
+#37|fach|baustelle|Ein Deckendurchbruch mit dem Statiker
+@Sie sind Architekt. Sie besprechen mit der Statikerin, Frau Eder, einen zusätzlichen Deckendurchbruch.
+P:Sie wollten mich wegen eines Deckendurchbruchs sprechen?
+A:Genau. Die Haustechnik braucht im zweiten Stock einen zusätzlichen Schacht von etwa vierzig mal sechzig Zentimetern.
+P:Wo genau soll der hin?
+A:Hier, direkt neben der Stütze in Achse C, im Bereich des Flurs.
+P:Das ist ungünstig. In diesem Bereich treten hohe Querkräfte auf.
+A:Wäre es möglich, den Durchbruch etwas weiter von der Stütze wegzurücken?
+P:Mindestens einen Meter, dann könnte ich ihn mit Zulagen abdecken.
+A:Ich kläre mit dem Haustechnikplaner, ob sich die Leitungen entsprechend umführen lassen.
+P:Und die Decke ist schon betoniert?
+A:Ja, deshalb müssten wir den Durchbruch nachträglich bohren lassen.
+P:Dann brauche ich vorher eine Ortung der Bewehrung, damit keine tragenden Stäbe durchtrennt werden.
+A:Verstanden. Ich beauftrage die Ortung und schicke Ihnen das Ergebnis zur Freigabe.
+
+#38|fach|umbau|Ist die Bestandsdecke tragfähig?
+@Sie sind Architektin. Der Statiker hat die alte Decke eines Gründerzeithauses untersucht.
+P:Ich habe mir die Dippelbaumdecke angesehen. Für Wohnnutzung reicht sie grundsätzlich aus.
+A:Das freut mich. Wir planen dort allerdings eine schwere Natursteinküche und eine freistehende Badewanne.
+P:Dann wird es kritisch. Wie schwer ist die Wanne gefüllt?
+A:Mit Wasser und Person etwa vierhundert Kilogramm auf einer relativ kleinen Fläche.
+P:Das würde ich lastverteilend aufstellen, etwa mit einer Stahlplatte unter dem Estrich.
+A:Und für die Küche?
+P:Die Küche ist weniger problematisch, solange die Last über die Länge verteilt wird.
+A:Müssen wir die Decke zusätzlich verstärken?
+P:Nicht flächig. Ich empfehle aber, zwei Bereiche öffnen zu lassen, um den Zustand der Balken zu prüfen.
+A:Bis wann bekommen wir Ihre schriftliche Stellungnahme?
+P:Nach der Öffnung innerhalb einer Woche.
+A:Gut, dann veranlasse ich die Öffnung für nächste Woche und informiere die Bauherrschaft.
+
+#39|fach|innen|Die Auswahl der Leuchten mit der Lichtplanerin
+@Sie sind Innenarchitekt. Sie besprechen mit der Lichtplanerin die Beleuchtung eines Restaurants.
+P:Ich habe für den Gastraum Pendelleuchten über jedem Tisch vorgesehen.
+A:Das gefällt mir, allerdings wird die Möblierung hin und wieder umgestellt. Sind die Leuchten flexibel?
+P:Wir könnten sie an einer Stromschiene montieren, dann lassen sie sich verschieben.
+A:Sehr gut. Wie sieht es mit der Blendung aus? Die Gäste sollen nicht ins Licht schauen müssen.
+P:Ich habe Leuchten mit tiefliegendem Leuchtmittel und einem Blendschutz gewählt.
+A:Und die Lichtfarbe?
+P:2700 Kelvin, mit einer sehr guten Farbwiedergabe, damit die Speisen appetitlich aussehen.
+A:Wie regeln wir die Stimmung zwischen Mittag und Abend?
+P:Über ein Lichtsteuerungssystem mit vorprogrammierten Szenen.
+A:Das ist ideal. Können Sie mir bis Freitag eine Leuchtenliste mit Preisen schicken?
+P:Ja, ich schicke Ihnen auch die Lichtberechnung mit.
+A:Danke. Dann stimmen wir das mit dem Budget ab und präsentieren es dem Bauherrn.
+
+#40|fach|innen|Akustik im Großraumbüro
+@Sie sind Innenarchitektin. Der Akustiker präsentiert die Messergebnisse in einem Großraumbüro.
+P:Die Nachhallzeit liegt deutlich über dem empfohlenen Wert. Kein Wunder, dass sich die Mitarbeiter beschweren.
+A:Das habe ich befürchtet. Welche Maßnahmen würden Sie vorschlagen?
+P:Wir brauchen Absorptionsflächen, vor allem an der Decke, und Abschirmungen zwischen den Arbeitsplätzen.
+A:Die Decke ist Sichtbeton und soll wegen der Bauteilaktivierung sichtbar bleiben.
+P:Dann empfehle ich frei hängende Deckensegel, die nur einen Teil der Fläche bedecken.
+A:Reduziert das nicht die Kühlleistung?
+P:Geringfügig. Wenn wir maximal die Hälfte der Fläche belegen, bleibt die Wirkung weitgehend erhalten.
+A:Und zwischen den Tischen?
+P:Akustisch wirksame Stellwände von etwa 1,40 Metern Höhe und ein Teppich statt des harten Bodens.
+A:Den Bodenbelag können wir leider nicht mehr ändern.
+P:Dann sollten wir zusätzlich die Rückwände der Schränke mit absorbierenden Paneelen belegen.
+A:Gut. Bitte schicken Sie mir eine Variantenübersicht mit der jeweils erreichbaren Nachhallzeit.
+`;
+
+const CONV3=`
+#41|fach|kosten|Wärmepumpe oder Fernwärme?
+@Sie sind Architekt. Der Haustechnikplaner vergleicht zwei Heizsysteme für einen Wohnbau.
+P:Ich habe beide Varianten durchgerechnet. Bei den Investitionskosten liegt die Fernwärme vorne.
+A:Und wie sieht es über die gesamte Lebensdauer aus?
+P:Da dreht sich das Bild. Die Erdwärmepumpe ist im Betrieb deutlich günstiger, vor allem in Kombination mit Photovoltaik.
+A:Wie hoch wären die Mehrkosten für die Tiefenbohrungen?
+P:Für zwölf Sonden rechne ich mit einem mittleren sechsstelligen Betrag.
+A:Gibt es dafür Förderungen?
+P:Ja, aktuell gibt es Förderungen für erneuerbare Heizsysteme, die Konditionen ändern sich aber regelmäßig.
+A:Und im Sommer? Könnten wir mit der Wärmepumpe auch kühlen?
+P:Über die Fußbodenheizung ist eine sanfte Kühlung möglich, das wäre ein klarer Vorteil.
+A:Das würde den Wohnkomfort erheblich verbessern.
+P:Allerdings braucht die Anlage mehr Platz im Technikraum.
+A:Dann schlage ich vor, wir präsentieren dem Bauherrn beide Varianten mit einer Lebenszykluskostenrechnung.
+
+#42|fach|kosten|Lohnt sich die Fassadendämmung?
+@Sie sind Architektin. Der Bauphysiker berät Sie zur Sanierung eines Wohnhauses aus den Siebzigerjahren.
+P:Die Außenwände haben praktisch keine Dämmung. Hier geht enorm viel Energie verloren.
+A:Der Eigentümer fragt sich, ob sich die Investition überhaupt rechnet.
+P:Bei den aktuellen Energiepreisen amortisiert sich eine Dämmung von etwa sechzehn Zentimetern in überschaubarer Zeit.
+A:Welche Rolle spielen die Fenster?
+P:Eine große. Wenn wir die Fassade dämmen, sollten die alten Fenster unbedingt gleichzeitig getauscht werden.
+A:Warum gleichzeitig?
+P:Sonst entstehen Wärmebrücken an den Laibungen, und es droht Schimmelbildung.
+A:Und welches Dämmmaterial empfehlen Sie?
+P:Aus Brandschutzgründen und wegen der Nachhaltigkeit würde ich Mineralwolle oder Holzfaser bevorzugen.
+A:Holzfaser klingt gut, ist aber teurer.
+P:Ja, dafür bietet sie einen besseren sommerlichen Wärmeschutz.
+A:Bitte stellen Sie mir beide Varianten mit Kosten und Energieeinsparung gegenüber, dann sprechen wir mit dem Eigentümer.
+
+#43|fach|konflikt|Die Kollision von Lüftung und Träger
+@Sie sind Architekt. Auf der Baustelle kollidiert ein Lüftungskanal mit einem Stahlträger.
+P:Wir haben ein Problem. Der Lüftungskanal passt nicht unter den Träger, es fehlen etwa acht Zentimeter.
+A:Wie konnte das passieren? Die Pläne wurden doch abgestimmt.
+P:Der Träger wurde nachträglich verstärkt, und das ist in unserem Plan nicht angekommen.
+A:Dann müssen wir klären, wer mit welchem Planstand gearbeitet hat.
+P:Das ist jetzt zweitrangig. Wir brauchen eine schnelle Lösung.
+A:Einverstanden. Könnte man den Kanal flacher und dafür breiter ausführen?
+P:Das wäre möglich, bei gleicher Luftmenge allerdings mit höherem Druckverlust.
+A:Oder wir führen den Kanal seitlich am Träger vorbei, im Bereich des Abstellraums.
+P:Das wäre sogar die bessere Lösung, sofern die Zwischendecke dort tief genug ist.
+A:Ich prüfe die Deckenhöhe noch heute und gebe Ihnen Bescheid.
+P:Und künftig?
+A:Künftig arbeiten alle nur noch mit dem Planstand aus dem gemeinsamen Projektraum, das halte ich im Protokoll fest.
+
+#44|fach|konflikt|Pläne kommen zu spät
+@Sie sind Architektin. Der Haustechnikplaner liefert seine Pläne wiederholt verspätet.
+P:Ich weiß, die Pläne sind noch nicht fertig. Wir sind gerade extrem ausgelastet.
+A:Das verstehe ich, aber die Baufirma wartet seit einer Woche, und jeder Tag Verzug kostet Geld.
+P:Bis wann brauchen Sie die Pläne unbedingt?
+A:Spätestens Mittwoch, sonst können die Aussparungen in der nächsten Decke nicht berücksichtigt werden.
+P:Mittwoch ist sehr knapp.
+A:Könnten Sie zumindest die Pläne für das zweite Obergeschoß vorziehen? Die anderen Geschoße haben etwas mehr Zeit.
+P:Das ginge. Die restlichen Pläne würde ich dann bis Ende nächster Woche liefern.
+A:Gut. Ich halte diese Termine schriftlich fest.
+P:Ist das wirklich nötig?
+A:Ja, leider. Sollte es noch einmal zu Verzögerungen kommen, muss ich den Bauherrn informieren.
+P:Verstehe. Wir halten uns daran.
+A:Danke. Und melden Sie sich bitte frühzeitig, falls sich abzeichnet, dass es wieder knapp wird.
+
+#45|fach|baustelle|Die Fluchtwege mit dem Brandschutzplaner
+@Sie sind Architekt. Der Brandschutzplaner prüft Ihren Entwurf für ein Bürogebäude.
+P:Grundsätzlich ist das Konzept schlüssig, aber die Fluchtweglänge im Nordflügel ist zu lang.
+A:Um wie viel überschreiten wir den zulässigen Wert?
+P:Um etwa acht Meter, vom hintersten Büro bis zum Stiegenhaus.
+A:Könnten wir das mit einem zweiten Stiegenhaus lösen?
+P:Das wäre die sicherste Lösung, kostet aber viel Fläche.
+A:Gibt es eine Alternative, zum Beispiel eine Außentreppe?
+P:Eine Außenfluchttreppe am Ende des Flügels wäre denkbar, wenn sie gestalterisch vertretbar ist.
+A:Wir könnten sie in die Fassade integrieren, etwa als Teil einer Loggia.
+P:Dann müsste die Fassade in diesem Bereich brandschutztechnisch ertüchtigt werden.
+A:Das ist machbar. Und die Türen zum Flur?
+P:Die müssen in Fluchtrichtung aufschlagen und selbstschließend sein.
+A:Gut, ich arbeite die Änderungen ein und schicke Ihnen die überarbeiteten Pläne zur Prüfung.
+
+#46|fach|umbau|Feuchtigkeit im Keller
+@Sie sind Architektin. Ein Bauphysiker untersucht den feuchten Keller eines Altbaus, der ausgebaut werden soll.
+P:Die Messungen bestätigen es: Das Mauerwerk ist bis etwa einen Meter Höhe stark durchfeuchtet.
+A:Woher kommt die Feuchtigkeit hauptsächlich?
+P:Vor allem aufsteigende Feuchte, weil keine horizontale Abdichtung vorhanden ist.
+A:Welche Sanierungsmöglichkeiten gibt es?
+P:Man kann nachträglich eine Horizontalsperre einbringen, etwa durch Injektionen oder durch Mauersägen.
+A:Was würden Sie in diesem Fall empfehlen?
+P:Bei diesem Mischmauerwerk eher die Injektion, kombiniert mit einem Sanierputz.
+A:Wie lange dauert es, bis die Wände ausgetrocknet sind?
+P:Das kann mehrere Monate dauern. Ein Wohnraum sollte erst danach entstehen.
+A:Der Bauherr möchte den Keller aber möglichst bald nutzen.
+P:Dann sollte er realistischerweise mit einer Nutzung frühestens im nächsten Jahr rechnen.
+A:Ich erkläre ihm das. Bitte schicken Sie mir Ihren Befund schriftlich mit einer Kostenschätzung.
+
+#47|fach|innen|Die Anschlüsse mit dem Küchenplaner
+@Sie sind Innenarchitekt. Der Küchenplaner braucht genaue Angaben für die Anschlüsse.
+P:Ich brauche für die Kücheninsel die genaue Position aller Anschlüsse.
+A:Die Insel bekommt das Kochfeld und einen Muldenlüfter. Wohin wird die Abluft geführt?
+P:Am besten über einen Kanal im Fußbodenaufbau zur Außenwand.
+A:Der Bodenaufbau ist aber nur zwölf Zentimeter hoch.
+P:Dann bräuchten wir einen Flachkanal, das ist knapp, aber machbar.
+A:Alternativ könnten wir ein Umluftsystem einsetzen.
+P:Das wäre einfacher, allerdings ist die Geruchsfilterung etwas weniger effektiv.
+A:Die Kundin kocht viel. Ich würde die Abluft bevorzugen.
+P:Dann muss der Installateur den Kanal vor dem Estrich verlegen.
+A:Und wie sieht es mit dem Starkstromanschluss für das Induktionsfeld aus?
+P:Dafür brauchen wir eine eigene Zuleitung mit entsprechender Absicherung.
+A:Gut, ich übertrage alles in den Installationsplan und schicke ihn Ihnen zur Kontrolle.
+
+#48|fach|baustelle|Die Absteckung mit dem Vermesser
+@Sie sind Architektin. Der Vermesser kommt zur Absteckung des Gebäudes auf die Baustelle.
+P:Ich habe die Absteckung nach Ihrem Lageplan vorbereitet. Gibt es noch Änderungen?
+A:Ja, die Baulinie zur Straße wurde nach der Bauverhandlung um fünfzig Zentimeter zurückversetzt.
+P:Gut, dass Sie das sagen. Haben Sie den aktuellen Plan?
+A:Hier ist der genehmigte Lageplan mit dem neuen Abstand.
+P:Und die Höhenlage? Bezieht sich die Fußbodenoberkante auf den Gehsteig?
+A:Genau, plus dreißig Zentimeter über dem Gehsteigniveau an der Hauptzufahrt.
+P:Ich setze die Schnurgerüste dann heute Nachmittag.
+A:Bitte markieren Sie auch die Achsen der Stützen in der Tiefgarage.
+P:Mache ich. Brauchen Sie ein Protokoll?
+A:Ja, bitte mit allen Koordinaten und Höhen, das brauchen wir für die Baubehörde.
+P:Bis wann?
+A:Bis Ende der Woche wäre ideal, dann kann der Aushub am Montag beginnen.
+
+#49|fach|kosten|Photovoltaik auf dem Dach
+@Sie sind Architekt. Ein Energieplaner berät Sie zu einer Photovoltaikanlage auf einem Wohnhaus.
+P:Die Dachfläche eignet sich gut, vor allem die südlich geneigte Seite.
+A:Wie groß könnte die Anlage werden?
+P:Mit rund hundertzwanzig Quadratmetern käme man auf etwa zwanzig Kilowatt-Peak.
+A:Wie hoch wäre der Eigenverbrauch?
+P:Mit Wärmepumpe und einem Batteriespeicher könnten die Bewohner einen großen Teil selbst nutzen.
+A:Lohnt sich der Speicher wirtschaftlich?
+P:Das hängt stark von den Strompreisen ab; ohne Förderung ist die Amortisation eher lang.
+A:Wäre eine Gemeinschaftsanlage für alle Wohnungen möglich?
+P:Ja, das Modell der Energiegemeinschaft wird immer häufiger umgesetzt.
+A:Was müssen wir bei der Planung berücksichtigen?
+P:Vor allem die Statik des Daches und Platz für den Wechselrichter im Technikraum.
+A:Danke. Ich nehme die Anlage in den Entwurf auf und kläre die Statik mit dem Tragwerksplaner.
+
+#50|fach|umbau|Schadstoffe im Bestand
+@Sie sind Architektin. Ein Gutachter hat ein Bürogebäude aus den Sechzigerjahren auf Schadstoffe untersucht.
+P:Ich muss Sie leider informieren: In den Fußbodenklebern haben wir Asbest gefunden.
+A:Das ist ernst. In welchen Bereichen genau?
+P:In allen Büros im ersten und zweiten Obergeschoß.
+A:Was bedeutet das für den Ablauf des Umbaus?
+P:Die Sanierung muss vor allen anderen Arbeiten durch eine Fachfirma erfolgen.
+A:Wie lange wird das dauern?
+P:Für diese Fläche rechne ich mit etwa sechs bis acht Wochen.
+A:Und die Kosten?
+P:Das hängt vom Verfahren ab; ich erstelle Ihnen eine Schätzung mit Bandbreite.
+A:Müssen die Mieter im Erdgeschoß ausziehen?
+P:Nicht zwingend, wenn die Sanierungsbereiche luftdicht abgeschottet werden.
+A:Gut. Ich informiere den Bauherrn umgehend und passe den Terminplan an.
+
+#51|fach|innen|Farbkonzept für einen Kindergarten
+@Sie sind Innenarchitekt. Sie besprechen mit einer Farbgestalterin das Farbkonzept eines Kindergartens.
+P:Ich würde die Gruppenräume eher zurückhaltend gestalten, mit warmen, gedeckten Tönen.
+A:Interessant. Viele erwarten in einem Kindergarten kräftige Farben.
+P:Kinder bringen selbst genug Farbe in den Raum, mit Spielzeug und Zeichnungen.
+A:Und wo würden Sie Akzente setzen?
+P:In den Bereichen, die der Orientierung dienen, etwa bei den Eingängen der einzelnen Gruppen.
+A:Also jede Gruppe mit einer eigenen Farbe?
+P:Genau, das erleichtert den Kindern die Orientierung.
+A:Und die Ruheräume?
+P:Dort sehr sanfte, beruhigende Töne und möglichst matte Oberflächen.
+A:Wie verhält sich das mit dem Licht?
+P:Wir müssen die Farben unbedingt unter dem geplanten Kunstlicht bemustern, sonst wirken sie ganz anders.
+A:Einverstanden. Wir machen eine Bemusterung vor Ort mit den geplanten Leuchten.
+
+#52|fach|konflikt|Der Statiker verlangt dickere Decken
+@Sie sind Architektin. Der Statiker hat die Deckenstärke erhöht, was Ihren Entwurf verändert.
+P:Nach der Detailberechnung müssen die Decken zwei Zentimeter dicker werden.
+A:Das klingt wenig, aber über sieben Geschoße ergibt das vierzehn Zentimeter mehr Gebäudehöhe.
+P:Ist das ein Problem?
+A:Ja, wir sind bereits an der maximal zulässigen Gebäudehöhe laut Bebauungsplan.
+P:Dann müssten Sie die Raumhöhen reduzieren.
+A:Die Raumhöhe liegt schon am Minimum. Gibt es statische Alternativen?
+P:Wir könnten eine Spannbetondecke verwenden, damit bliebe die Stärke gleich.
+A:Wie wirkt sich das auf die Kosten aus?
+P:Etwas teurer, aber deutlich günstiger, als ein Geschoß zu verlieren.
+A:Und auf die Bauzeit?
+P:Kaum, wenn die Firma Erfahrung damit hat.
+A:Dann bitte ich Sie, diese Variante auszuarbeiten; ich bespreche sie anschließend mit dem Bauherrn.
+
+#53|fach|baustelle|Die Baustellenkoordination für die Sicherheit
+@Sie sind Architekt. Die Baustellenkoordinatorin bespricht mit Ihnen den Sicherheitsplan.
+P:Ich habe den Sicherheits- und Gesundheitsschutzplan überarbeitet. Es gibt einige kritische Phasen.
+A:Welche Phasen meinen Sie?
+P:Vor allem die Montage der Fertigteile und die Arbeiten am Flachdach.
+A:Was ist bei der Fertigteilmontage besonders zu beachten?
+P:Der Schwenkbereich des Krans muss gesperrt werden, und es darf niemand unter schwebenden Lasten arbeiten.
+A:Und beim Flachdach?
+P:Dort brauchen wir eine durchgehende Absturzsicherung, auch für die späteren Wartungsarbeiten.
+A:Die dauerhafte Sicherung sollten wir dann gleich in der Planung berücksichtigen.
+P:Genau, zum Beispiel mit Anschlagpunkten oder einer Attika in ausreichender Höhe.
+A:Ich prüfe, ob wir die Attika entsprechend erhöhen können.
+P:Das wäre die eleganteste Lösung.
+A:Gut, ich schicke Ihnen den angepassten Dachplan bis nächste Woche.
+
+#54|fach|umbau|Denkmalgerechte Fenstersanierung
+@Sie sind Architektin. Ein Restaurator berät Sie zu den historischen Kastenfenstern eines Gründerzeithauses.
+P:Die Kastenfenster sind in erstaunlich gutem Zustand. Ein Austausch wäre ein Verlust.
+A:Der Eigentümer möchte aber eine bessere Wärmedämmung.
+P:Das lässt sich auch mit einer Sanierung erreichen, etwa durch neue Dichtungen und eine Isolierverglasung im inneren Flügel.
+A:Wie viel bringt das energetisch?
+P:Gut sanierte Kastenfenster erreichen erstaunlich gute Werte, nicht weit entfernt von neuen Fenstern.
+A:Und die Kosten im Vergleich zu neuen Fenstern?
+P:Ungefähr gleich, manchmal sogar günstiger, und das Erscheinungsbild der Fassade bleibt erhalten.
+A:Was ist mit dem Lärmschutz zur Straße?
+P:Der ist bei Kastenfenstern durch den großen Scheibenabstand sogar ausgezeichnet.
+A:Das wird den Eigentümer überzeugen.
+P:Ich kann Ihnen ein saniertes Musterfenster zeigen.
+A:Sehr gerne. Ich vereinbare einen Termin, bei dem auch der Eigentümer dabei ist.
+
+#55|fach|kosten|Lebenszykluskosten einer Fassade
+@Sie sind Architekt. Sie vergleichen mit einem Fassadenplaner verschiedene Fassadensysteme.
+P:Die Glasfassade ist in der Herstellung am teuersten, die Putzfassade am günstigsten.
+A:Und wenn wir die Wartung über dreißig Jahre betrachten?
+P:Dann holt die hinterlüftete Fassade mit Keramikplatten deutlich auf, weil sie kaum Pflege braucht.
+A:Und die Putzfassade?
+P:Die muss regelmäßig gestrichen und ausgebessert werden, das summiert sich.
+A:Wie sieht es mit der Reinigung der Glasfassade aus?
+P:Die ist aufwendig und erfordert eine Befahranlage oder Hubsteiger.
+A:Gibt es Unterschiede bei der Recyclingfähigkeit?
+P:Die hinterlüftete Fassade lässt sich sortenrein rückbauen, das ist ein großer Vorteil.
+A:Das passt gut zur Nachhaltigkeitsstrategie des Bauherrn.
+P:Ich erstelle Ihnen eine Gegenüberstellung der Lebenszykluskosten.
+A:Danke. Bitte mit Herstellung, Wartung und Rückbau getrennt ausgewiesen.
+
+#56|fach|innen|Beleuchtung einer Arztpraxis
+@Sie sind Innenarchitektin. Sie planen mit einem Elektroplaner die Beleuchtung einer Ordination.
+P:In den Behandlungsräumen brauchen wir eine hohe Beleuchtungsstärke und eine sehr gute Farbwiedergabe.
+A:Gleichzeitig soll die Atmosphäre nicht klinisch wirken.
+P:Dann sollten wir zwei Lichtszenen vorsehen: helles Arbeitslicht und ein wärmeres Gesprächslicht.
+A:Wie lässt sich das technisch umsetzen?
+P:Mit Leuchten, deren Farbtemperatur regelbar ist, gesteuert über einen einfachen Taster.
+A:Und im Wartebereich?
+P:Dort eher indirektes Licht und einige dekorative Leuchten.
+A:Die Patienten sollen sich wohlfühlen, ohne dass es zu dunkel wirkt.
+P:Genau. Wir sollten auch auf blendfreie Leuchten achten, da Patienten oft liegen und nach oben schauen.
+A:Ein sehr wichtiger Hinweis.
+P:Ich schicke Ihnen Vorschläge für Deckenleuchten mit großer Leuchtfläche.
+A:Danke. Ich stimme das dann mit der Ärztin ab.
+
+#57|behoerde|baustelle|Die Bauverhandlung mit den Anrainern
+@Sie sind Architekt. Bei der Bauverhandlung äußert eine Nachbarin Bedenken.
+P:Ich befürchte, dass Ihr Neubau meinen Garten völlig verschattet.
+A:Ich verstehe Ihre Sorge. Wir haben dazu eine Belichtungsstudie erstellt, die ich Ihnen gerne zeige.
+P:Und was sagt die Studie?
+A:Im Sommer ist Ihr Garten nicht betroffen; im Winter entsteht am späten Nachmittag ein zusätzlicher Schatten.
+P:Das ist genau die Zeit, in der ich zu Hause bin.
+A:Wir haben das Gebäude an Ihrer Grundgrenze bereits abgetreppt, um die Verschattung zu minimieren.
+P:Halten Sie die vorgeschriebenen Abstände ein?
+A:Ja, sämtliche Abstände entsprechen der Bauordnung und dem Bebauungsplan.
+P:Ich möchte trotzdem eine Einwendung erheben.
+A:Das ist Ihr gutes Recht. Die Behörde wird Ihre Einwendung prüfen und im Verfahren berücksichtigen.
+P:Werden Sie während der Bauzeit Rücksicht nehmen?
+A:Selbstverständlich. Ich gebe Ihnen meine Kontaktdaten, damit Sie sich bei Problemen direkt an mich wenden können.
+
+#58|behoerde|umbau|Aus einem Geschäftslokal wird eine Wohnung
+@Sie sind Architektin. Sie sprechen mit einem Sachbearbeiter der Baubehörde über eine Nutzungsänderung.
+P:Sie möchten also ein Geschäftslokal im Erdgeschoß in eine Wohnung umwandeln?
+A:Genau. Das Lokal steht seit Jahren leer, und der Eigentümer möchte es als Wohnung vermieten.
+P:Grundsätzlich ist das möglich, aber es gibt Anforderungen an die Belichtung.
+A:Die Schaufenster sind groß, Belichtung ist also kein Problem.
+P:Es geht auch um die Einsehbarkeit. Wie stellen Sie die Privatsphäre sicher?
+A:Wir planen einen Vorgarten mit Bepflanzung und im unteren Bereich eine satinierte Verglasung.
+P:Und die Raumhöhe?
+A:Die liegt bei 3,40 Metern, also deutlich über dem Mindestmaß.
+P:Ist die Flächenwidmung geprüft? In manchen Zonen ist Wohnen im Erdgeschoß eingeschränkt.
+A:Ja, laut Flächenwidmung ist Wohnnutzung hier zulässig.
+P:Dann reichen Sie bitte die Pläne mit einer Baubeschreibung ein.
+A:Danke. Darf ich Sie vorab kontaktieren, falls sich bei der Planung Fragen ergeben?
+
+#59|behoerde|konflikt|Die Einwendung eines Nachbarn
+@Sie sind Architekt. Sie besprechen mit der Behörde eine Einwendung gegen Ihr Projekt.
+P:Ein Nachbar hat eine Einwendung wegen der Höhe des Gebäudes eingebracht.
+A:Darf ich fragen, worauf er sich konkret beruft?
+P:Er meint, die zulässige Gebäudehöhe werde durch die Dachaufbauten überschritten.
+A:Die Aufbauten sind technische Anlagen, die laut Bebauungsplan nicht in die Gebäudehöhe eingerechnet werden.
+P:Das ist richtig, sofern sie bestimmte Abmessungen nicht überschreiten.
+A:Ich kann Ihnen einen Schnitt mit allen Maßen nachreichen, der das belegt.
+P:Das wäre hilfreich.
+A:Wäre ein Gespräch mit dem Nachbarn sinnvoll, um die Situation zu entschärfen?
+P:Das liegt bei Ihnen, ist aber oft ein guter Weg.
+A:Dann lade ich ihn zu einem Termin ein und erkläre ihm die Planung.
+P:Bitte reichen Sie die Unterlagen innerhalb von zwei Wochen nach.
+A:Selbstverständlich, Sie bekommen den Schnitt bis Ende nächster Woche.
+
+#60|behoerde|kosten|Der Förderantrag für die Sanierung
+@Sie sind Architektin. Sie sprechen mit der Förderstelle über einen Antrag für eine thermische Sanierung.
+P:Sie möchten für das Wohnhaus eine Sanierungsförderung beantragen?
+A:Ja, wir planen eine Fassadendämmung, einen Fenstertausch und die Umstellung auf eine Wärmepumpe.
+P:Wichtig ist, dass der Antrag vor Beginn der Arbeiten eingereicht wird.
+A:Das ist uns bewusst. Welche Unterlagen benötigen Sie?
+P:Einen Energieausweis vor und nach der Sanierung, die Kostenvoranschläge und die Baupläne.
+A:Reicht ein berechneter Energieausweis für den Zustand nach der Sanierung?
+P:Ja, auf Basis der Planung. Nach Fertigstellung brauchen wir dann die Bestätigung.
+A:Wie lange dauert die Bearbeitung?
+P:Derzeit etwa zwei bis drei Monate.
+A:Dürfen wir in der Zwischenzeit schon Aufträge vergeben?
+P:Ab Einreichung des Antrags dürfen Sie beginnen, allerdings auf eigenes Risiko.
+A:Danke für die Auskunft. Ich reiche den Antrag nächste Woche vollständig ein.
+
+#61|behoerde|baustelle|Die Kontrolle durch das Arbeitsinspektorat
+@Sie sind Architekt. Ein Arbeitsinspektor kontrolliert unangekündigt die Baustelle.
+P:Guten Tag. Ich möchte mir die Baustelle ansehen. Wer ist hier verantwortlich?
+A:Ich bin der Architekt und für die Bauaufsicht zuständig. Der Polier ist ebenfalls vor Ort.
+P:Mir ist aufgefallen, dass am Gerüst die Bordbretter fehlen.
+A:Danke für den Hinweis. Wir lassen das umgehend nachrüsten.
+P:Gibt es einen Sicherheits- und Gesundheitsschutzplan?
+A:Ja, hier ist die aktuelle Fassung, er liegt im Baucontainer auf.
+P:Und wer ist der Baustellenkoordinator?
+A:Frau Koller, sie war heute Vormittag vor Ort; ich kann Ihnen ihre Kontaktdaten geben.
+P:Die Absturzsicherung an der Stiegenöffnung ist ebenfalls unzureichend.
+A:Ich veranlasse, dass die Öffnung sofort abgedeckt und gesichert wird.
+P:Ich komme in einer Woche wieder, um die Umsetzung zu prüfen.
+A:Gerne. Wir dokumentieren alle Maßnahmen mit Fotos und schicken Ihnen eine Bestätigung.
+
+#62|behoerde|umbau|Fenstertausch im Denkmalschutz
+@Sie sind Architektin. Sie verhandeln mit dem Denkmalamt über neue Fenster in einem geschützten Gebäude.
+P:Einen Austausch der historischen Fenster können wir grundsätzlich nicht genehmigen.
+A:Ich verstehe. Ein Teil der Fenster ist allerdings so stark beschädigt, dass eine Reparatur kaum möglich ist.
+P:Haben Sie dazu ein Gutachten?
+A:Ja, ein Restaurator hat jedes Fenster einzeln begutachtet; ich habe Ihnen den Bericht mitgebracht.
+P:Wie viele Fenster sind betroffen?
+A:Vier von zweiundzwanzig, alle an der Wetterseite.
+P:Dann wäre eine Nachfertigung in historischer Konstruktion denkbar.
+A:Wäre dabei eine Isolierverglasung im inneren Flügel zulässig?
+P:Das ist in vielen Fällen möglich, solange die Profilierung und die Teilung erhalten bleiben.
+A:Das würde den Wünschen des Eigentümers sehr entgegenkommen.
+P:Bitte legen Sie uns vorab ein Musterfenster zur Freigabe vor.
+A:Gerne, ich lasse ein Muster anfertigen und vereinbare einen Termin mit Ihnen.
+
+#63|behoerde|konflikt|Ein Baustopp
+@Sie sind Architekt. Die Baubehörde hat auf Ihrer Baustelle einen Baustopp verhängt.
+P:Wir haben festgestellt, dass das Dachgeschoß abweichend vom bewilligten Plan errichtet wird.
+A:Es handelt sich um eine geringfügige Änderung der Gaupen, die wir als Planwechsel einreichen wollten.
+P:Ein Planwechsel muss vor der Ausführung bewilligt werden.
+A:Das ist richtig, und ich bedauere, dass das hier nicht rechtzeitig geschehen ist.
+P:Die Arbeiten im Dachgeschoß sind bis auf Weiteres einzustellen.
+A:Verstanden. Gilt das auch für die anderen Geschoße?
+P:Nein, dort darf weitergearbeitet werden, sofern sie dem bewilligten Plan entsprechen.
+A:Wie schnell können wir den Planwechsel einreichen und bearbeiten lassen?
+P:Wenn die Unterlagen vollständig sind, prüfen wir das vorrangig.
+A:Ich reiche die Pläne bis Freitag ein, inklusive einer statischen Stellungnahme.
+P:Gut. Bis dahin ist das Dachgeschoß zu sichern.
+A:Ich veranlasse das noch heute und informiere den Bauherrn über die Situation.
+
+#64|behoerde|innen|Barrierefreiheit in einem Lokal
+@Sie sind Innenarchitektin. Sie besprechen mit der Behörde den Umbau eines Restaurants.
+P:Bei einer Lokalerweiterung dieser Größe müssen Sie die Barrierefreiheit berücksichtigen.
+A:Das ist geplant. Der Eingang wird stufenlos, mit einer Rampe im Innenbereich.
+P:Welche Neigung hat die Rampe?
+A:Höchstens sechs Prozent, mit Handläufen auf beiden Seiten.
+P:Und die Sanitäranlagen?
+A:Wir planen ein barrierefreies WC mit ausreichender Bewegungsfläche, das auch als Wickelraum dient.
+P:Wie breit sind die Türen?
+A:Alle Durchgänge haben eine lichte Breite von mindestens neunzig Zentimetern.
+P:Denken Sie auch an Menschen mit Sehbehinderung?
+A:Ja, wir arbeiten mit kontrastreichen Markierungen an Stufen und Glastüren.
+P:Das klingt durchdacht. Bitte stellen Sie das in den Plänen gesondert dar.
+A:Gerne, ich ergänze einen eigenen Plan mit allen Maßnahmen zur Barrierefreiheit.
+
+#65|behoerde|kosten|Stellplätze und Ausgleichsabgabe
+@Sie sind Architekt. Sie fragen bei der Behörde nach der Stellplatzverpflichtung für ein Wohnprojekt.
+P:Für Ihr Projekt mit vierzig Wohnungen wären grundsätzlich vierzig Stellplätze herzustellen.
+A:Das Grundstück ist sehr klein; eine Tiefgarage dieser Größe wäre kaum wirtschaftlich.
+P:Dann besteht die Möglichkeit, für fehlende Stellplätze eine Ausgleichsabgabe zu entrichten.
+A:Wie hoch ist diese Abgabe ungefähr?
+P:Das richtet sich nach den geltenden Bestimmungen; ich schicke Ihnen die aktuellen Sätze.
+A:Gibt es Möglichkeiten, die Zahl der Stellplätze zu reduzieren?
+P:Bei sehr guter Anbindung an öffentliche Verkehrsmittel und einem Mobilitätskonzept kann eine Reduktion zulässig sein.
+A:Wir liegen nur hundert Meter von einer U-Bahn-Station entfernt.
+P:Das ist ein gutes Argument. Legen Sie bitte ein entsprechendes Konzept vor.
+A:Wir könnten Carsharing-Plätze und eine großzügige Fahrradgarage anbieten.
+P:Das würde Ihren Antrag unterstützen.
+A:Danke. Ich lasse das Mobilitätskonzept erstellen und reiche es mit dem Bauantrag ein.
+
+#66|behoerde|baustelle|Gehsteig und Straße für den Kran
+@Sie sind Architektin. Sie beantragen bei der Behörde die Benützung öffentlicher Flächen für die Baustelle.
+P:Sie möchten den Gehsteig und einen Fahrstreifen für die Baustelleneinrichtung nutzen?
+A:Ja, für den Kran und die Materiallagerung, voraussichtlich für acht Monate.
+P:Wie wird der Fußgängerverkehr geregelt?
+A:Wir errichten einen überdachten Fußgängertunnel entlang des Gerüsts.
+P:Und die Zufahrt für Einsatzfahrzeuge?
+A:Bleibt jederzeit gewährleistet; der zweite Fahrstreifen bleibt frei.
+P:Für den Schwenkbereich des Krans über der Straße brauchen wir einen gesonderten Nachweis.
+A:Der Kranbetreiber erstellt ein Gutachten, das ich Ihnen nachreiche.
+P:Für die Nutzung öffentlicher Flächen fallen Gebühren an.
+A:Das ist uns bewusst. Werden diese monatlich verrechnet?
+P:Sie erhalten einen Bescheid mit den genauen Beträgen.
+A:Danke. Ich reiche die fehlenden Unterlagen bis Mittwoch nach.
+
+#67|behoerde|umbau|Vorbegutachtung eines Dachgeschoßausbaus
+@Sie sind Architekt. Sie stellen einer Sachbearbeiterin vorab Ihr Projekt eines Dachgeschoßausbaus vor.
+P:Danke, dass Sie das Projekt vorab vorstellen. Das erspart uns allen später Zeit.
+A:Genau das ist meine Absicht. Wir planen zwei Wohnungen mit Terrassen im Dachgeschoß.
+P:Die Terrassen müssen von der Straße aus zurückversetzt sein.
+A:Das haben wir berücksichtigt; sie liegen ausschließlich zum Hof.
+P:Gut. Wie sieht es mit dem Brandschutz aus?
+A:Das Stiegenhaus wird bis ins Dachgeschoß als Fluchtweg ertüchtigt, und wir bauen einen Lift ein.
+P:Der Lift ist ein wichtiger Punkt. Wo soll er hin?
+A:In den Lichthof, als verglaste Konstruktion, um die Belichtung der Wohnungen nicht zu beeinträchtigen.
+P:Das müssen wir uns gestalterisch genau ansehen, vor allem im Hinblick auf das Stadtbild.
+A:Vom öffentlichen Raum aus ist der Lift nicht einsehbar.
+P:Dann sehe ich grundsätzlich keine Hindernisse.
+A:Danke für die Einschätzung. Ich arbeite die Einreichunterlagen auf dieser Basis aus.
+
+#68|behoerde|konflikt|Die fehlende Fertigstellungsanzeige
+@Sie sind Architektin. Die Behörde meldet sich, weil eine Fertigstellungsanzeige fehlt.
+P:Das Gebäude ist offenbar bereits bewohnt, aber uns liegt keine Fertigstellungsanzeige vor.
+A:Das tut mir leid. Uns fehlte noch ein Befund des Rauchfangkehrers, deshalb hat sich die Anzeige verzögert.
+P:Ohne vollständige Fertigstellungsanzeige darf das Gebäude nicht genutzt werden.
+A:Das ist mir bewusst. Der Befund ist inzwischen eingelangt.
+P:Welche Unterlagen fehlen sonst noch?
+A:Alle anderen Befunde und Bestätigungen liegen vor; ich kann die Anzeige heute noch einreichen.
+P:Das sollten Sie tun. Wir behalten uns sonst weitere Schritte vor.
+A:Verständlich. Darf ich die Unterlagen elektronisch übermitteln?
+P:Ja, über das Online-Portal.
+A:Ich lade alles noch heute hoch und schicke Ihnen eine kurze Bestätigung per Mail.
+P:Gut. Bitte achten Sie in Zukunft auf die Reihenfolge.
+A:Selbstverständlich, wir haben unsere internen Abläufe bereits entsprechend angepasst.
+
+#69|behoerde|innen|Brandschutz bei der Innenausstattung
+@Sie sind Innenarchitekt. Die Behörde prüft die Materialien in einem Hotelfoyer.
+P:Die Wandverkleidung aus Holz im Fluchtweg ist so nicht zulässig.
+A:Wir hatten eine schwer entflammbare Ausführung vorgesehen.
+P:Haben Sie einen entsprechenden Nachweis für das Material?
+A:Ja, der Hersteller hat eine Klassifizierung vorgelegt; ich reiche sie Ihnen nach.
+P:Auch die Vorhänge im Foyer müssen schwer entflammbar sein.
+A:Das haben wir bei der Ausschreibung berücksichtigt.
+P:Und die Dekorationselemente an der Decke?
+A:Die bestehen aus Metall mit einer Pulverbeschichtung.
+P:Dann sehe ich dort kein Problem.
+A:Gibt es weitere Punkte, die wir beachten müssen?
+P:Die Fluchtwegkennzeichnung muss auch bei Stromausfall sichtbar bleiben.
+A:Die Sicherheitsbeleuchtung ist eingeplant; ich schicke Ihnen den Elektroplan zur Kontrolle.
+
+#70|behoerde|kosten|Gebühren für die Baubewilligung
+@Sie sind Architektin. Ein Bauherr hat Fragen zu den Gebühren, und Sie rufen bei der Behörde an.
+P:Baubehörde, guten Tag. Wie kann ich Ihnen helfen?
+A:Guten Tag. Ich hätte eine Frage zu den Gebühren für unsere Baubewilligung.
+P:Worum geht es konkret?
+A:Mein Bauherr hat einen Bescheid erhalten und versteht die einzelnen Positionen nicht ganz.
+P:Die Gebühren setzen sich aus der Verwaltungsabgabe und der Kommissionsgebühr zusammen.
+A:Wovon hängt die Höhe der Verwaltungsabgabe ab?
+P:Sie richtet sich nach der Art und dem Umfang des Bauvorhabens.
+A:Könnten Sie mir die Berechnungsgrundlage schicken?
+P:Natürlich, ich schicke Ihnen die entsprechende Aufstellung per Mail.
+A:Danke. Bis wann muss die Zahlung erfolgen?
+P:Die Frist steht im Bescheid, in der Regel sind es zwei Wochen.
+A:Vielen Dank für die Auskunft. Ich gebe die Informationen an den Bauherrn weiter.
+`;
+
+const CONV4=`
+#71|behoerde|baustelle|Lärmbeschwerde und Arbeitszeiten
+@Sie sind Architekt. Die Behörde meldet sich wegen einer Lärmbeschwerde über Ihre Baustelle.
+P:Wir haben mehrere Beschwerden erhalten, dass auf Ihrer Baustelle schon um sechs Uhr gearbeitet wird.
+A:Das überrascht mich. Laut unserer Vereinbarung beginnen die Arbeiten erst um sieben.
+P:Die Anrainer sprechen von lauten Maschinen und Lieferungen in den frühen Morgenstunden.
+A:Möglicherweise wurden Betonlieferungen zu früh angesetzt. Ich kläre das sofort mit der Baufirma.
+P:Die zulässigen Zeiten sind einzuhalten, sonst müssen wir Maßnahmen setzen.
+A:Selbstverständlich. Ich weise die Firma schriftlich darauf hin.
+P:Gibt es Arbeiten, die zwingend früher beginnen müssen?
+A:Nur einzelne große Betonagen; diese würden wir künftig vorab bei Ihnen anmelden.
+P:Das wäre der richtige Weg.
+A:Außerdem informieren wir die Anrainer mit einem Aushang über besonders laute Arbeiten.
+P:Das wird die Situation sicher entspannen.
+A:Danke für den Hinweis. Ich melde mich nächste Woche mit einer Rückmeldung bei Ihnen.
+
+#72|behoerde|umbau|Wohnungszusammenlegung im Altbau
+@Sie sind Architektin. Sie klären mit der Behörde die Zusammenlegung zweier Wohnungen.
+P:Sie wollen zwei Wohnungen im dritten Stock zu einer zusammenlegen?
+A:Ja, die Eigentümer möchten eine große Familienwohnung schaffen.
+P:Dafür ist in der Regel eine Baubewilligung oder zumindest eine Bauanzeige erforderlich.
+A:Wir planen nur einen Durchbruch in einer nichttragenden Wand und den Rückbau einer Küche.
+P:Wie verhält es sich mit der Wohnungseingangstür, die wegfällt?
+A:Sie wird verschlossen, aber die Brandschutzqualität der Wand zum Stiegenhaus bleibt erhalten.
+P:Das müssen Sie nachweisen.
+A:Ein Brandschutzplaner bestätigt das in einer kurzen Stellungnahme.
+P:Und die Zustimmung der anderen Eigentümer?
+A:Die liegt bereits schriftlich vor.
+P:Dann reichen Sie die Unterlagen als Bauanzeige ein.
+A:Danke, ich bereite die Pläne und die Stellungnahme vor und reiche alles nächste Woche ein.
+
+#73|behoerde|konflikt|Abweichung bei der Bauführung
+@Sie sind Architekt. Bei einer Überprüfung stellt die Behörde fest, dass die Fenster anders ausgeführt wurden.
+P:Die Fenster an der Straßenfassade haben eine andere Teilung als im bewilligten Plan.
+A:Das stimmt. Der Fensterbauer hat ohne Rücksprache eine einfachere Variante geliefert.
+P:Das ist eine bewilligungspflichtige Abweichung im Schutzgebiet.
+A:Das ist mir bewusst. Die Fenster entsprechen auch nicht unserer Ausschreibung.
+P:Wie wollen Sie weiter vorgehen?
+A:Ich habe die Firma aufgefordert, die Fenster gemäß Plan auf eigene Kosten zu tauschen.
+P:Bis wann ist das erledigt?
+A:Die Firma braucht für die Fertigung etwa sechs Wochen.
+P:Dann erwarte ich eine schriftliche Bestätigung mit dem genauen Termin.
+A:Die schicke ich Ihnen, sobald die Firma den Termin bestätigt hat.
+P:Und bis dahin bleiben die falschen Fenster eingebaut?
+A:Ja, als provisorischer Witterungsschutz, damit der Innenausbau weitergehen kann.
+
+#74|behoerde|kosten|Förderung für den Wohnbau
+@Sie sind Architektin. Sie besprechen mit der Wohnbauförderung die Kriterien für ein gefördertes Projekt.
+P:Für eine Förderung müssen die Wohnungen bestimmte Größen und Kostengrenzen einhalten.
+A:Unsere Wohnungen liegen zwischen fünfundvierzig und neunzig Quadratmetern.
+P:Das passt. Wichtig sind auch die ökologischen Kriterien.
+A:Wir planen eine Holz-Hybrid-Bauweise und eine Wärmepumpe mit Photovoltaik.
+P:Sehr gut. Gibt es Gemeinschaftsflächen?
+A:Ja, einen Gemeinschaftsraum, eine Dachterrasse und einen Kinderspielplatz im Hof.
+P:Das wird in der Bewertung positiv berücksichtigt.
+A:Wie streng sind die Baukostenobergrenzen?
+P:Sie sind verbindlich; Überschreitungen gehen zu Lasten des Bauträgers.
+A:Gibt es Spielraum bei besonderen Anforderungen, etwa beim Grundwasser?
+P:In begründeten Fällen kann ein Zuschlag beantragt werden.
+A:Dann reichen wir das gemeinsam mit dem Bodengutachten ein.
+
+#75|behoerde|innen|Gastgarten und Möblierung
+@Sie sind Innenarchitekt. Ein Café möchte einen Gastgarten auf dem Gehsteig einrichten.
+P:Für den Schanigarten muss eine Durchgangsbreite für Fußgänger frei bleiben.
+A:Wie breit muss dieser Durchgang mindestens sein?
+P:Das hängt von der Frequenz ab; hier verlangen wir mindestens zwei Meter.
+A:Dann bleiben uns für Tische etwa eineinhalb Meter Tiefe.
+P:Dürfen die Möbel über Nacht draußen bleiben?
+A:Wir planen klappbare Möbel, die abends eingeräumt werden.
+P:Sehr gut. Und die Sonnenschirme?
+A:Die Schirme sind freistehend, ohne Verankerung im Gehsteig.
+P:Achten Sie darauf, dass sie nicht in den Durchgang ragen.
+A:Selbstverständlich. Gibt es Vorgaben zur Gestaltung?
+P:In dieser Zone sind Werbeaufschriften auf Schirmen nur eingeschränkt zulässig.
+A:Wir verzichten ganz darauf und wählen einheitliche, schlichte Schirme.
+
+#76|behoerde|baustelle|Die Abnahme der Baugrubensicherung
+@Sie sind Architektin. Ein Sachverständiger der Behörde prüft die Baugrubensicherung.
+P:Die Spundwände sind gut ausgeführt, aber mir fehlen die Messprotokolle der Nachbargebäude.
+A:Die Beweissicherung wurde vor Baubeginn durchgeführt; die laufenden Messungen schicke ich nach.
+P:Wie oft wird gemessen?
+A:Während des Aushubs wöchentlich, in kritischen Phasen täglich.
+P:Gab es bisher Auffälligkeiten?
+A:Nein, alle Werte liegen deutlich unter den Grenzwerten.
+P:Und das Grundwasser?
+A:Die Wasserhaltung funktioniert wie geplant; der Grundwasserspiegel wird laufend überwacht.
+P:Wer ist im Notfall erreichbar?
+A:Der Bauleiter der Spezialtiefbaufirma ist rund um die Uhr erreichbar, die Nummer hängt im Container aus.
+P:Gut. Bitte schicken Sie mir die Protokolle bis morgen.
+A:Das erledige ich noch heute.
+
+#77|kunde|innen|Ein Homeoffice im Gästezimmer
+@Sie sind Innenarchitektin. Herr Moser möchte sein Gästezimmer zu einem Arbeitszimmer umgestalten.
+P:Ich arbeite inzwischen drei Tage pro Woche zu Hause, aber das Gästezimmer soll trotzdem nutzbar bleiben.
+A:Dann bietet sich eine Kombination an: ein Arbeitsplatz am Fenster und ein Schrankbett an der Innenwand.
+P:Ein Schrankbett? Ist das bequem?
+A:Moderne Systeme haben vollwertige Matratzen und lassen sich mit einem Handgriff aufklappen.
+P:Und wo bleibt mein Stauraum?
+A:Seitlich des Bettes integrieren wir Regale und geschlossene Fächer für Ordner.
+P:Wie sieht es mit der Beleuchtung aus?
+A:Für den Schreibtisch brauchen Sie blendfreies Licht von der Seite und eine gute Grundbeleuchtung.
+P:Die Videokonferenzen sind mir auch wichtig. Der Raum hallt etwas.
+A:Ein Teppich, Vorhänge und ein gefülltes Bücherregal verbessern die Akustik spürbar.
+P:Das klingt nach einem Plan.
+A:Ich erstelle Ihnen einen Möblierungsplan mit zwei Varianten und einer Kostenschätzung.
+
+#78|kunde|kosten|Was kostet ein Badumbau?
+@Sie sind Architekt. Frau Huber fragt nach den Kosten für ein neues Bad.
+P:Ich würde gerne mein Bad komplett erneuern. Können Sie mir sagen, was das ungefähr kostet?
+A:Das hängt stark vom Standard ab. Für ein Bad mit sechs Quadratmetern liegt die Spanne recht weit.
+P:Woran liegt der Unterschied?
+A:Vor allem an den Fliesen, den Armaturen und daran, ob Leitungen verlegt werden müssen.
+P:Ich möchte die Badewanne gegen eine Dusche tauschen.
+A:Eine bodengleiche Dusche ist aufwendiger, weil wir den Ablauf im Boden versenken müssen.
+P:Bleibt alles am selben Platz, wird es günstiger?
+A:Ja, deutlich. Wenn die Anschlüsse bleiben, sparen Sie Installations- und Stemmarbeiten.
+P:Wie lange dauert so ein Umbau?
+A:Mit Abbruch, Installation, Fliesen und Montage etwa drei bis vier Wochen.
+P:Können Sie mir ein genaues Angebot machen?
+A:Nach einer Besichtigung erstelle ich eine Kostenschätzung und hole drei Angebote von Firmen ein.
+
+#79|kunde|konflikt|Eine Kundin will Planungsleistungen nicht bezahlen
+@Sie sind Architektin. Frau Kraus möchte eine Teilrechnung nicht bezahlen, weil sie das Projekt stoppt.
+P:Wir haben uns entschieden, den Umbau doch nicht zu machen. Warum soll ich jetzt diese Rechnung bezahlen?
+A:Ich verstehe, dass die Situation für Sie unangenehm ist. Die Rechnung betrifft allerdings Leistungen, die bereits erbracht wurden.
+P:Aber gebaut wird doch gar nicht.
+A:Die Bestandsaufnahme und der Entwurf wurden beauftragt und vollständig ausgearbeitet.
+P:Das waren doch nur ein paar Zeichnungen.
+A:Dahinter stecken mehrere Wochen Arbeit, inklusive Aufmaß, drei Varianten und zwei Besprechungen.
+P:Können Sie mir nicht entgegenkommen?
+A:Ich kann Ihnen anbieten, die Rechnung in zwei Raten zu begleichen.
+P:Und die Pläne? Gehören die dann mir?
+A:Sie erhalten alle Pläne, und falls Sie das Projekt später wieder aufnehmen, rechne ich die Leistungen an.
+P:Gut, das klingt fair.
+A:Danke für Ihr Verständnis. Ich schicke Ihnen die Ratenvereinbarung heute per Mail.
+
+#80|kunde|baustelle|Die Übergabe der fertigen Wohnung
+@Sie sind Architekt. Sie übergeben Familie Wimmer die fertig sanierte Wohnung.
+P:Endlich ist es so weit! Die Wohnung sieht wunderbar aus.
+A:Das freut mich sehr. Bevor wir die Schlüssel übergeben, gehen wir gemeinsam alle Räume durch.
+P:Gerne. Ich habe im Bad einen kleinen Kratzer an der Duschwand gesehen.
+A:Danke, den nehme ich ins Übergabeprotokoll auf; die Firma tauscht die Glasscheibe aus.
+P:Wie funktioniert eigentlich die Fußbodenheizung?
+A:Jeder Raum hat ein eigenes Thermostat; ich zeige Ihnen gleich die Bedienung.
+P:Gibt es etwas, worauf wir in der ersten Zeit achten müssen?
+A:Ja, der neue Estrich gibt noch Feuchtigkeit ab, deshalb bitte regelmäßig lüften.
+P:Und das Parkett?
+A:Bitte stellen Sie Filzgleiter unter die Möbel; die Pflegeanleitung liegt in der Mappe.
+P:Was passiert, wenn später noch Mängel auftauchen?
+A:Dann melden Sie sich bei mir; innerhalb der Gewährleistungsfrist kümmere ich mich um die Behebung.
+
+#81|kunde|umbau|Ein Zubau für das Einfamilienhaus
+@Sie sind Architektin. Familie Bauer möchte ihr Einfamilienhaus um ein Zimmer erweitern.
+P:Wir bekommen ein drittes Kind und brauchen mehr Platz. Ist ein Zubau im Garten möglich?
+A:Grundsätzlich ja. Ich muss zunächst prüfen, wie viel Fläche laut Bebauungsplan noch bebaut werden darf.
+P:Wir dachten an etwa zwanzig Quadratmeter.
+A:Das klingt realistisch. Wichtig ist auch der Abstand zur Nachbargrenze.
+P:Welche Bauweise würden Sie empfehlen?
+A:Ein Holzbau wäre ideal: Er ist schnell errichtet und verursacht wenig Schmutz.
+P:Wie verbinden wir den Zubau mit dem Haus?
+A:Über einen Durchbruch im Wohnzimmer; das muss der Statiker vorab beurteilen.
+P:Brauchen wir dafür eine Baubewilligung?
+A:Ja, für einen Zubau dieser Größe ist ein Bauverfahren notwendig.
+P:Wie lange dauert das alles?
+A:Mit Planung und Bewilligung rechne ich mit etwa sechs Monaten, die Bauzeit selbst beträgt dann rund drei Monate.
+
+#82|kunde|innen|Eine kleine Wohnung optimal nutzen
+@Sie sind Innenarchitekt. Eine junge Kundin hat eine Wohnung mit nur achtunddreißig Quadratmetern gekauft.
+P:Die Wohnung ist wirklich klein. Wie schaffe ich es, dass sie nicht vollgestellt wirkt?
+A:Der wichtigste Grundsatz ist: Stauraum möglichst in die Wände und bis unter die Decke integrieren.
+P:Ich möchte aber auch Gäste empfangen können.
+A:Ein ausziehbarer Esstisch und Hocker, die sich stapeln lassen, sind dafür ideal.
+P:Und das Bett? Ein Schlafzimmer gibt es ja nicht.
+A:Wir könnten eine Schlafnische mit einem Vorhang oder einer Schiebewand abtrennen.
+P:Welche Farben würden Sie wählen?
+A:Helle, ruhige Töne für Wände und Möbel, damit der Raum großzügiger wirkt.
+P:Ist ein Spiegel wirklich hilfreich?
+A:Ja, ein großer Spiegel gegenüber dem Fenster verdoppelt optisch das Tageslicht.
+P:Das klingt alles sehr durchdacht.
+A:Ich zeichne Ihnen einen Möblierungsplan und markiere, wo sich Maßanfertigungen lohnen.
+
+#83|kunde|kosten|Die Schlussrechnung erklären
+@Sie sind Architektin. Herr Pfeiffer versteht die Schlussabrechnung des Umbaus nicht.
+P:Die Schlussrechnung ist höher als die Summe der Angebote. Können Sie mir das erklären?
+A:Natürlich. Die Differenz ergibt sich aus den Nachträgen, die Sie während der Bauzeit freigegeben haben.
+P:Welche waren das noch einmal?
+A:Vor allem die zusätzlichen Steckdosen, die Erneuerung der Wasserleitung und die Einbauschränke.
+P:Ach ja, stimmt. Und was ist dieser Abzug hier?
+A:Das ist der Haftrücklass; er wird als Sicherheit für eventuelle Mängel einbehalten.
+P:Bekomme ich den irgendwann zurück?
+A:Der Betrag wird nach Ablauf der Gewährleistungsfrist an die Firma ausbezahlt, sofern keine Mängel auftreten.
+P:Ich verstehe. Muss ich jetzt alles auf einmal bezahlen?
+A:Die Rechnung ist innerhalb der vereinbarten Frist fällig; ich habe sie geprüft und zur Zahlung freigegeben.
+P:Danke für die Erklärung.
+A:Gern. Ich schicke Ihnen zusätzlich eine Übersicht aller Kosten im Vergleich zum ursprünglichen Budget.
+
+#84|kunde|konflikt|Streit über die Farbe der Fassade
+@Sie sind Architekt. Ein Ehepaar ist uneinig über die Farbe ihres Hauses.
+P:Meine Frau will ein kräftiges Rot, ich finde Weiß viel eleganter. Was sagen Sie dazu?
+A:Beide Varianten haben ihren Reiz. Vielleicht hilft ein Blick auf die Umgebung bei der Entscheidung.
+P:Die Nachbarhäuser sind alle eher hell.
+A:Ein sehr kräftiges Rot würde stark auffallen; ein gedecktes, erdiges Rot könnte dagegen gut harmonieren.
+P:Und wie wäre es mit einem Kompromiss?
+A:Wir könnten die Fassade hell halten und die Fensterrahmen und die Eingangstür farbig gestalten.
+P:Das gefällt mir eigentlich.
+A:Ich schlage vor, wir legen Farbmuster direkt an der Fassade an, damit Sie die Wirkung im Tageslicht sehen.
+P:Gibt es Vorschriften für die Farbe?
+A:In manchen Gemeinden gibt es Gestaltungsvorgaben; das kläre ich vorab mit dem Bauamt.
+P:Gut, dann schauen wir uns die Muster gemeinsam an.
+A:Ich bringe am Samstag fünf Varianten mit, dann entscheiden Sie in Ruhe.
+
+#85|bauherr|baustelle|Der Spatenstich
+@Sie sind Architektin. Sie bereiten mit dem Bauherrn den offiziellen Spatenstich vor.
+P:Zum Spatenstich kommt auch die Bürgermeisterin. Was sollte ich in meiner Rede erwähnen?
+A:Ich würde kurz die Idee des Projekts erklären und betonen, was die Nachbarschaft davon hat.
+P:Was hat die Nachbarschaft konkret davon?
+A:Einen öffentlich zugänglichen Platz, ein Café im Erdgeschoß und eine neue Kinderbetreuungseinrichtung.
+P:Sollen wir auch über den Zeitplan sprechen?
+A:Ja, aber vorsichtig; nennen Sie besser einen Zeitraum als ein genaues Datum.
+P:Und die Baustellenbelastung?
+A:Die sollten Sie offen ansprechen und auf die Ansprechperson für Anrainer hinweisen.
+P:Wie lange sollte die Rede sein?
+A:Nicht länger als fünf Minuten; die Gäste stehen im Freien.
+P:Haben wir Visualisierungen für die Presse?
+A:Ja, ich bereite eine Mappe mit drei Visualisierungen und einem kurzen Projekttext vor.
+
+#86|bauherr|innen|Die Ausstattung der Hotelzimmer
+@Sie sind Innenarchitekt. Der Hotelbetreiber möchte die Zimmer neu gestalten.
+P:Die Zimmer sollen moderner wirken, aber die Renovierung darf den Betrieb kaum stören.
+A:Dann schlage ich vor, wir arbeiten etagenweise und setzen auf vorgefertigte Elemente.
+P:Was würden Sie konkret verändern?
+A:Neue Bodenbeläge, ein maßgefertigtes Kopfteil mit integrierter Beleuchtung und eine zeitgemäße Möblierung.
+P:Die Bäder bleiben?
+A:Die Bäder sind in gutem Zustand; neue Armaturen und Spiegel genügen dort.
+P:Wie robust müssen die Materialien sein?
+A:Sehr robust, pflegeleicht und schwer entflammbar; das gilt vor allem für Teppiche und Vorhänge.
+P:Gibt es Möglichkeiten, Energie zu sparen?
+A:Ja, mit einer Raumsteuerung, die Licht und Heizung beim Verlassen des Zimmers automatisch reduziert.
+P:Wie lange dauert ein Stockwerk?
+A:Mit guter Vorbereitung etwa drei Wochen pro Etage.
+
+#87|bauherr|konflikt|Der Bauherr will die Bauaufsicht einsparen
+@Sie sind Architektin. Der Bauherr überlegt, auf die örtliche Bauaufsicht zu verzichten.
+P:Ich frage mich, ob wir die Bauaufsicht wirklich brauchen. Die Firma ist doch erfahren.
+A:Das ist sie sicher. Die Bauaufsicht vertritt jedoch Ihre Interessen, nicht die der Firma.
+P:Was genau würde ich verlieren?
+A:Die laufende Kontrolle der Qualität, die Prüfung der Rechnungen und die Dokumentation von Mängeln.
+P:Das kann doch auch der Polier machen.
+A:Der Polier arbeitet für die Baufirma; er wird kaum Mängel bei seinen eigenen Leuten beanstanden.
+P:Und was kostet die Bauaufsicht?
+A:Im Verhältnis zu den Baukosten einen kleinen Prozentsatz, der sich durch geprüfte Rechnungen oft schon amortisiert.
+P:Hm. Das muss ich mir überlegen.
+A:Gerne. Ich kann Ihnen auch eine reduzierte Variante mit wöchentlichen Kontrollterminen anbieten.
+P:Das wäre eine Option.
+A:Ich schicke Ihnen beide Varianten mit einer genauen Leistungsbeschreibung.
+
+#88|bauherr|kosten|Mieten und Rendite im Blick
+@Sie sind Architekt. Der Investor möchte die Grundrisse auf eine bessere Rendite optimieren.
+P:Unsere Analyse zeigt, dass kleinere Wohnungen pro Quadratmeter höhere Mieten erzielen.
+A:Das stimmt, allerdings steigt mit der Anzahl der Wohnungen auch der Anteil an Erschließung und Haustechnik.
+P:Wie viel würde das ausmachen?
+A:Mehr Bäder, mehr Küchen und längere Gänge erhöhen die Baukosten pro Quadratmeter spürbar.
+P:Rechnet es sich trotzdem?
+A:Bis zu einer gewissen Grenze ja. Ich würde einen Mix aus kleinen und mittleren Wohnungen empfehlen.
+P:Warum nicht nur kleine?
+A:Ein ausgewogener Mix verringert das Leerstandsrisiko und spricht unterschiedliche Zielgruppen an.
+P:Das ist ein Argument.
+A:Außerdem lassen sich flexible Grundrisse später zusammenlegen, wenn sich der Markt verändert.
+P:Können Sie das berechnen?
+A:Ja, ich erstelle drei Varianten mit Flächen, Baukosten und einer groben Ertragsschätzung.
+
+#89|bauherr|umbau|Umnutzung eines Bürogebäudes zu Wohnungen
+@Sie sind Architektin. Der Eigentümer eines leer stehenden Bürogebäudes denkt über Wohnungen nach.
+P:Das Bürogebäude steht seit zwei Jahren leer. Könnte man daraus Wohnungen machen?
+A:Das ist möglich, aber die große Gebäudetiefe ist eine Herausforderung für die Belichtung.
+P:Wie tief ist das Gebäude?
+A:Rund achtzehn Meter; für Wohnungen ideal wären zwölf bis vierzehn.
+P:Was kann man da machen?
+A:Wir könnten einen Innenhof einschneiden oder die innere Zone für Nebenräume und Gemeinschaftsflächen nutzen.
+P:Und die Haustechnik?
+A:Die bestehenden Schächte reichen für viele Bäder und Küchen sicher nicht aus.
+P:Lohnt sich das wirtschaftlich?
+A:Im Vergleich zu Abriss und Neubau sparen Sie viel graue Energie und meist auch Kosten für den Rohbau.
+P:Wie lange würde ein solcher Umbau dauern?
+A:Mit Planung und Bewilligung rund zwei Jahre, je nach Umfang der Eingriffe.
+
+#90|bauherr|baustelle|Die Übergabe an den Bauherrn
+@Sie sind Architekt. Sie übergeben einem Bauträger das fertige Wohnhaus.
+P:Wie viele Mängel gibt es noch?
+A:Bei der Begehung haben wir dreiundzwanzig kleinere Mängel festgestellt, keiner davon beeinträchtigt die Nutzung.
+P:Bis wann werden die behoben?
+A:Die Firmen haben sich verpflichtet, alle Mängel innerhalb von vier Wochen zu beheben.
+P:Was ist mit den Unterlagen für die Hausverwaltung?
+A:Die Dokumentation mit allen Plänen, Wartungsanleitungen und Befunden übergebe ich Ihnen digital und in Papierform.
+P:Und die Fertigstellungsanzeige?
+A:Die wurde gestern eingereicht; alle erforderlichen Befunde liegen vor.
+P:Gibt es Fristen, die wir beachten müssen?
+A:Ja, die Gewährleistungsfristen und die ersten Wartungstermine der Haustechnik; ich habe Ihnen eine Übersicht erstellt.
+P:Sehr professionell, danke.
+A:Gerne. Ich begleite die Mängelbehebung und melde mich, sobald alles erledigt ist.
+
+#91|bauherr|konflikt|Der Bauherr zweifelt am Entwurf
+@Sie sind Architektin. Kurz vor der Ausführungsplanung äußert der Bauherr Zweifel am Entwurf.
+P:Ich habe mir die Visualisierungen noch einmal angesehen. Die Fassade wirkt mir plötzlich zu gewagt.
+A:Danke, dass Sie das offen ansprechen. Was genau stört Sie?
+P:Die unregelmäßigen Fensteröffnungen. Ich fürchte, das schreckt Käufer ab.
+A:Die Anordnung ergibt sich aus den Grundrissen; jedes Fenster sitzt dort, wo es für den Raum am besten ist.
+P:Das verstehe ich, aber es wirkt unruhig.
+A:Wir könnten die Öffnungen in einem strengeren Raster ordnen, ohne die Grundrisse wesentlich zu verändern.
+P:Wäre das aufwendig?
+A:Es würde etwa zwei Wochen Planungszeit kosten und einige Zimmer geringfügig beeinflussen.
+P:Was würden Sie mir raten?
+A:Ich würde eine ruhigere Variante zeichnen, damit Sie beide Lösungen direkt vergleichen können.
+P:Das wäre hilfreich.
+A:Ich präsentiere Ihnen die Gegenüberstellung nächste Woche mit neuen Visualisierungen.
+
+#92|bauherr|kosten|Indexanpassung und steigende Baupreise
+@Sie sind Architekt. Die Baufirma fordert wegen gestiegener Materialpreise mehr Geld.
+P:Die Firma verlangt eine Preisanpassung wegen der gestiegenen Stahlpreise. Ist das berechtigt?
+A:Das hängt vom Vertrag ab. Wir haben Festpreise für die ersten zwölf Monate vereinbart.
+P:Und danach?
+A:Danach gilt eine Indexanpassung auf Basis des Baukostenindex.
+P:Wie lange läuft der Vertrag bereits?
+A:Seit vierzehn Monaten, also greift die Anpassung für die noch offenen Leistungen.
+P:Um wie viel geht es?
+A:Nach meiner ersten Berechnung um etwa drei Prozent der restlichen Auftragssumme.
+P:Das ist ärgerlich.
+A:Das verstehe ich, aber es entspricht der Vereinbarung. Ich prüfe die Berechnung der Firma im Detail.
+P:Können wir das irgendwie abfedern?
+A:Wir könnten einzelne Materialien früher bestellen, um weiteren Preissteigerungen zuvorzukommen.
+P:Gut, prüfen Sie das bitte.
+A:Ich spreche morgen mit der Firma und schicke Ihnen anschließend eine Zusammenfassung.
+
+#93|baufirma|baustelle|Die Anlieferung der Fertigteile
+@Sie sind Architektin. Der Bauleiter bespricht mit Ihnen die Lieferung der Deckenelemente.
+P:Morgen kommen die Fertigteildecken. Wir brauchen dafür die Straße von sieben bis zwölf Uhr.
+A:Die Genehmigung für die Straßensperre liegt vor. Haben Sie die Reihenfolge der Montage festgelegt?
+P:Ja, wir beginnen an der Nordseite und arbeiten uns nach Süden vor.
+A:Gut. Bitte kontrollieren Sie jedes Element bei der Anlieferung auf Beschädigungen.
+P:Machen wir. Was passiert, wenn ein Element beschädigt ist?
+A:Dann wird es nicht eingebaut; dokumentieren Sie den Schaden und informieren Sie mich sofort.
+P:Und die Auflager?
+A:Die Auflagerflächen müssen sauber und eben sein; ich sehe sie mir heute Nachmittag noch an.
+P:Wann können wir die Aufbetonschicht machen?
+A:Erst nach der Abnahme der Bewehrung, voraussichtlich am Freitag.
+P:Passt. Brauchen Sie noch etwas?
+A:Ja, bitte schicken Sie mir am Abend kurz Fotos vom Montagefortschritt.
+
+#94|baufirma|konflikt|Die Firma hält sich nicht an die Pläne
+@Sie sind Architekt. Der Trockenbauer hat eine Wand an der falschen Stelle errichtet.
+P:Sie wollten mich sprechen?
+A:Ja. Die Trennwand im Büro wurde fünfzig Zentimeter neben der geplanten Achse errichtet.
+P:Wir haben nach dem Plan gearbeitet, den wir bekommen haben.
+A:Welchen Planstand haben Sie verwendet?
+P:Den vom März.
+A:Der Plan wurde im April geändert, und der neue Stand wurde allen Firmen über die Projektplattform zugestellt.
+P:Das haben wir offenbar übersehen.
+A:Dann muss die Wand versetzt werden, und zwar auf Ihre Kosten.
+P:Das ist ein ziemlicher Aufwand.
+A:Ich weiß, aber die Raumaufteilung ist mit dem Mieter vertraglich vereinbart.
+P:Gut, wir machen das nächste Woche.
+A:Bitte prüfen Sie ab sofort vor jedem Arbeitsschritt den aktuellen Planstand.
+
+#95|baufirma|kosten|Die Abrechnung der Massen
+@Sie sind Architektin. Sie prüfen mit dem Bauleiter die Abrechnung der Mauerwerksarbeiten.
+P:Unsere Abrechnung ergibt rund zwölf Prozent mehr Mauerwerk als im Leistungsverzeichnis.
+A:Das habe ich gesehen. Ihre Aufmaßblätter enthalten allerdings auch die Öffnungen der Fenster.
+P:Die Öffnungen werden doch übermessen.
+A:Nur Öffnungen bis zu einer bestimmten Größe, so steht es in den Vertragsbedingungen; die Fenster liegen darüber.
+P:Dann müssten wir neu rechnen.
+A:Ja, bitte ziehen Sie die großen Öffnungen ab und legen Sie mir das Aufmaß noch einmal vor.
+P:Und die Laibungen? Die sind aufwendiger.
+A:Die Laibungen sind als eigene Position im Leistungsverzeichnis enthalten und werden separat abgerechnet.
+P:Stimmt, das hatte ich nicht im Kopf.
+A:Kein Problem. Wir können das Aufmaß auch gemeinsam vor Ort prüfen.
+P:Das wäre mir lieber.
+A:Dann treffen wir uns am Donnerstag um neun auf der Baustelle.
+
+#96|baufirma|innen|Die Ausführung der Akustikdecke
+@Sie sind Innenarchitekt. Der Trockenbauer hat Fragen zur Akustikdecke im Besprechungsraum.
+P:Bei der Akustikdecke stimmen die Leuchtenpositionen nicht mit dem Plattenraster überein.
+A:Danke für den Hinweis. Die Leuchten sollen mittig in den Platten sitzen.
+P:Dann müssten wir das Raster verschieben, und am Rand entstehen schmale Streifen.
+A:Lieber verschieben wir die Leuchten geringfügig, damit das Raster symmetrisch bleibt.
+P:Das muss der Elektriker machen.
+A:Ich stimme das heute noch mit ihm ab.
+P:Und wie soll der Übergang zur Wand aussehen?
+A:Mit einer umlaufenden Schattenfuge, ohne sichtbares Wandprofil.
+P:Die Revisionsöffnungen für die Lüftung, wo sollen die hin?
+A:Bitte in die Platten integriert, möglichst unauffällig neben den Lüftungsauslässen.
+P:In Ordnung. Wann bekommen wir das freigegebene Detail?
+A:Bis morgen Mittag schicke ich Ihnen den angepassten Deckenspiegel.
+
+#97|baufirma|umbau|Arbeiten im bewohnten Haus
+@Sie sind Architektin. Die Baufirma beginnt mit der Strangsanierung in einem bewohnten Wohnhaus.
+P:Wir fangen nächste Woche mit dem ersten Strang an. Wie sind die Bewohner informiert?
+A:Jeder Haushalt hat einen Zeitplan erhalten, wann in seiner Wohnung gearbeitet wird.
+P:Wie lange haben die Leute kein Wasser?
+A:Pro Strang maximal drei Tage; in dieser Zeit steht im Erdgeschoß ein Sanitärcontainer zur Verfügung.
+P:Und wenn jemand nicht zu Hause ist?
+A:Die Hausverwaltung hat Schlüssel; die Wohnungen werden nur gemeinsam mit ihr betreten.
+P:Was ist mit dem Staub in den Wohnungen?
+A:Bitte schützen Sie Böden und Möbel mit Folien und arbeiten Sie mit Absaugung.
+P:Die Arbeitszeiten?
+A:Von acht bis siebzehn Uhr, laute Arbeiten nicht vor neun.
+P:Gibt es einen Ansprechpartner für die Bewohner?
+A:Ja, ich bin täglich von acht bis zehn Uhr telefonisch erreichbar, die Nummer hängt im Stiegenhaus aus.
+
+#98|baufirma|baustelle|Der Bauzeitplan wird angepasst
+@Sie sind Architekt. Sie überarbeiten mit dem Bauleiter den Bauzeitplan nach Verzögerungen.
+P:Wir sind beim Innenausbau drei Wochen hinter dem Plan. Das ist kaum aufzuholen.
+A:Lassen Sie uns gemeinsam schauen, welche Gewerke parallel arbeiten können.
+P:Der Maler kann erst nach dem Elektriker.
+A:In den oberen Geschoßen ist der Elektriker schon fertig; dort könnte der Maler früher beginnen.
+P:Das stimmt. Und der Bodenleger?
+A:Der Bodenleger könnte im Erdgeschoß vorziehen, wenn die Estrichfeuchte dort bereits passt.
+P:Das müssten wir messen.
+A:Ich beauftrage die Messung für morgen.
+P:Mit diesen Maßnahmen gewinnen wir vielleicht zwei Wochen.
+A:Für die restliche Woche schlage ich vor, die Endreinigung und die Mängelbegehung zu straffen.
+P:Gut. Ich informiere die Subunternehmer.
+A:Und ich schicke den aktualisierten Bauzeitplan heute noch an alle Beteiligten.
+
+#99|baufirma|konflikt|Beschädigung durch eine andere Firma
+@Sie sind Architektin. Der Maler beschwert sich, dass seine fertigen Wände beschädigt wurden.
+P:Jemand hat meine frisch gestrichenen Wände im zweiten Stock zerkratzt. Das zahle ich nicht!
+A:Das verstehe ich. Haben Sie eine Vermutung, wer das war?
+P:Der Installateur hat gestern dort Heizkörper montiert.
+A:Ich spreche mit ihm, bevor wir Schuld zuweisen. Haben Sie Fotos vom Zustand nach Ihren Arbeiten?
+P:Ja, ich habe vorgestern alles fotografiert.
+A:Sehr gut, das hilft uns bei der Klärung.
+P:Und wer bezahlt die Ausbesserung?
+A:Wenn die Beschädigung eindeutig zugeordnet werden kann, die verursachende Firma.
+P:Und wenn nicht?
+A:Dann wird der Schaden üblicherweise über die Bauschadenumlage auf alle Firmen verteilt.
+P:Das finde ich ungerecht.
+A:Deshalb ist es so wichtig, fertige Bereiche abzunehmen und zu dokumentieren. Ich kläre das bis morgen.
+
+#100|baufirma|innen|Die Bemusterung mit dem Bodenleger
+@Sie sind Innenarchitekt. Sie wählen mit dem Bodenleger die Verlegeart des Parketts aus.
+P:Ich habe Ihnen drei Muster mitgebracht: Landhausdiele, Fischgrät und ein klassisches Stabparkett.
+A:Die Bauherrin hat sich für Fischgrät entschieden. Welche Stabgröße würden Sie empfehlen?
+P:Bei diesen Raumgrößen etwa sechzig Zentimeter Länge und zehn Zentimeter Breite.
+A:Und die Oberfläche?
+P:Geölt wirkt natürlicher, lackiert ist pflegeleichter.
+A:Die Bauherrin hat einen Hund. Was wäre robuster?
+P:Ein strapazierfähiges Öl mit Hartwachs; kleine Kratzer lassen sich lokal ausbessern.
+A:Wie verlegen Sie es am Übergang zum Bad?
+P:Mit einer schmalen Messingschiene oder einer flächenbündigen Fuge.
+A:Bitte flächenbündig, ohne sichtbare Schiene.
+P:Dann müssen wir die Fliesenhöhe genau abstimmen.
+A:Ich stimme das mit dem Fliesenleger ab und gebe Ihnen bis Freitag die finale Höhe durch.
+`;
+
 </script>
 <script>
 {
@@ -1245,10 +2756,11 @@ function hfHeard(t){const el=$('hfHd');if(el)el.textContent=t?'Verstanden: „'+
 
 /* --- Sprechen mit Warten bis zum Ende --- */
 function sentences(t){return String(t).replace(/_{2,}/g,' … ').match(/[^.!?:]+[.!?:]*\s*/g)||[t]}
-async function say(t,rate){if(!HF.on||HF.paused)return;t=String(t).replace(/z\. ?B\./g,'zum Beispiel').replace(/u\. ?a\./g,'unter anderem');rate=(rate||1)*HF.rate;hfStatus('Ich spreche …','spk');hfText(t);
- if(TT){try{await TT.speak(t,{language:'de',rate})}catch(e){if(e&&e.code==='not_granted')TT=null;else return}return}
+let VOICE2=null;
+async function say(t,rate,role){if(!HF.on||HF.paused)return;t=String(t).replace(/z\. ?B\./g,'zum Beispiel').replace(/u\. ?a\./g,'unter anderem');rate=(rate||1)*HF.rate;hfStatus('Ich spreche …','spk');hfText(t);
+ if(TT){try{const o={language:'de',rate};if(role==='P')o.voice='rounded';else if(role==='A')o.voice='airy';await TT.speak(t,o)}catch(e){if(e&&e.code==='not_granted')TT=null;else return}return}
  if(!NATIVE)return;
- for(const s of sentences(t)){if(!HF.on||HF.paused)return;await new Promise(r=>{try{const u=new SpeechSynthesisUtterance(s);u.lang=VOICE?VOICE.lang:'de-DE';if(VOICE)u.voice=VOICE;u.rate=.95*rate;let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,s.length*110/rate+4000);synth.speak(u)}catch(e){r()}})}}
+ for(const s of sentences(t)){if(!HF.on||HF.paused)return;await new Promise(r=>{try{const u=new SpeechSynthesisUtterance(s);u.lang=VOICE?VOICE.lang:'de-DE';if(VOICE)u.voice=VOICE;u.rate=.95*rate;if(role==='P'){u.pitch=.82;if(VOICE2)u.voice=VOICE2}else if(role==='A')u.pitch=1.12;let done=false;const fin=()=>{if(!done){done=true;r()}};u.onend=fin;u.onerror=fin;setTimeout(fin,s.length*110/rate+4000);synth.speak(u)}catch(e){r()}})}}
 
 /* --- Zuhören --- */
 async function listen(o={}){const silence=Math.max(2200,Math.round((o.silence||1400)*1.6)),max=(o.max||15000)+5000,noSpeech=Math.max(11000,o.noSpeech||0),long=(o.silence||0)>=3000;if(!HF.on)return'';
@@ -1411,6 +2923,68 @@ const langLbl=()=>{const b=$('hfLang');if(b)b.textContent='Erkennung: '+(HFLANG=
 $('hfLang').onclick=()=>{HFLANG=HFLANG==='de-DE'?'de-AT':'de-DE';try{localStorage.setItem('dt-de-lang',HFLANG)}catch(e){}langLbl()};
 $('hfStop').onclick=()=>{hfStop();$('hf').classList.remove('on');document.body.style.overflow='';home()};
 $('hfPause').onclick=()=>{if(!HF.on)return;if(HF.paused){HF.paused=false;try{HF.cancel&&HF.cancel()}catch(e){}$('hfPause').textContent='Pause'}else{HF.paused=true;stopSpeak();try{HF.cancel&&HF.cancel()}catch(e){}$('hfPause').textContent='Weiter';hfStatus('Pause','')}};
+
+/* ================= Hören und Nachsprechen ================= */
+const CONVS=[CONV1,CONV2,CONV3,CONV4].join('\n').trim().split(/\n(?=#\d+\|)/).map(b=>{const L=b.trim().split('\n');const h=L[0].replace(/^#/,'').split('|');
+ return{nr:+h[0],pa:h[1],th:h[2],ti:h[3],intro:((L.find(l=>l.startsWith('@'))||'@').slice(1)).trim(),lines:L.filter(l=>/^[AP]:/.test(l)).map(l=>({who:l[0],t:l.slice(2).trim()}))}}).sort((a,b)=>a.nr-b.nr);
+const HNCATS={kunde:{n:'Kunde',w:['kunde','kundin','kunden','privatkunde','privatkunden']},bauherr:{n:'Bauherr',w:['bauherr','bauherrin','bauherren','investor','promotor','bautraeger','projektentwickler','entwickler']},
+ baufirma:{n:'Baufirma',w:['baufirma','baufirmen','firma','firmen','polier','bauleiter','handwerker']},fach:{n:'Fachplaner',w:['fachplaner','fachplanerin','planer','statiker','techniker','fachleute']},
+ behoerde:{n:'Behörde',w:['behoerde','behoerden','amt','baubehoerde','magistrat']},baustelle:{n:'Baustelle',w:['baustelle','baustellen']},
+ innen:{n:'Innenraum',w:['innenraum','innenraeume','innen','innenarchitektur','einrichtung']},umbau:{n:'Umbau',w:['umbau','umbauten','sanierung','wohnung','grundriss']},
+ kosten:{n:'Kosten',w:['kosten','geld','vertrag','vertraege','budget']},konflikt:{n:'Konflikte',w:['konflikt','konflikte','streit','beschwerde','beschwerden','probleme']},
+ alle:{n:'alle Kategorien',w:['alle','alles','egal','gemischt','zufall','zufaellig']}};
+function catOf(r){let best=null,bl=0;for(const c of cands(r)){const n=' '+nz(c)+' ';for(const k in HNCATS)for(const w of HNCATS[k].w){const hit=w.length>=6?n.includes(w):n.includes(' '+w+' ');if(hit&&w.length>bl){best=k;bl=w.length}}}
+ if(best)return best;for(const c of cands(r))for(const k in HNCATS)for(const w of HNCATS[k].w)if(w.length>=5&&ngramHit(c,w,.85))return k;return null}
+const HN={cat:'alle',skip:[]};
+const hnKey=c=>'K:'+c.nr;
+function hnPool(){return CONVS.filter(c=>HN.cat==='alle'||c.pa===HN.cat||c.th===HN.cat)}
+function hnPick(){let pool=hnPool().filter(c=>!HN.skip.includes(c.nr)&&c.nr!==HN.last);if(!pool.length){HN.skip=[];pool=hnPool().filter(c=>c.nr!==HN.last);if(!pool.length)pool=hnPool()}
+ const undone=pool.filter(c=>!P.c[hnKey(c)]),done=pool.filter(c=>P.c[hnKey(c)]).sort((a,b)=>P.c[hnKey(a)].t-P.c[hnKey(b)].t);
+ if(undone.length&&(Math.random()<.85||!done.length))return pick(undone);return pick(done.slice(0,Math.max(3,Math.ceil(done.length/2))))}
+async function hnCategory(my){for(let i=0;i<3&&HF.on&&HF.sess===my;i++){
+  const r=await ask(i?'Bitte nennen Sie eine Kategorie, zum Beispiel Kunde, Baustelle oder alle.':'Welche Kategorie möchten Sie üben? Nach Gesprächspartner: Kunde, Bauherr, Baufirma, Fachplaner oder Behörde. Nach Thema: Baustelle, Innenraum, Umbau, Kosten oder Konflikte. Oder sagen Sie einfach: alle.',{silence:1400,max:9000});
+  if(r.cmd==='stop'||!HF.on)return false;const k=r.text?catOf(r):null;
+  if(k){HN.cat=k;HN.skip=[];const pool=hnPool(),neu=pool.filter(c=>!P.c[hnKey(c)]).length;await say('Kategorie '+HNCATS[k].n+'. '+pool.length+' Gespräche, davon '+neu+' noch nicht geübt.');return true}
+  if(r.text)await say('Ich habe „'+r.text+'“ verstanden, aber keine Kategorie erkannt.')}
+ HN.cat='alle';await say('Ich nehme alle Kategorien.');return true}
+async function hnOffer(my){while(HF.on&&HF.sess===my){const c=hnPick();
+  const r=await ask('Gespräch Nummer '+c.nr+': '+c.ti+'. Möchten Sie dieses Gespräch üben? Sagen Sie ja oder weiter.',{silence:1200,max:7000});
+  if(r.cmd==='stop'||!HF.on)return null;if(r.cmd==='skip'||r.cmd==='solution'){HN.skip.push(c.nr);continue}
+  const t=' '+nz(r.text||'')+' ';
+  if(/kategor/.test(t)){if(!await hnCategory(my))return null;continue}
+  if(/ ja | jawohl | gerne? | ok | okay | machen | los | beginnen | starten | start | klar | passt | gut /.test(t))return c;
+  if(/ nein | naechst| andere| ueberspring| weiter /.test(t)){HN.skip.push(c.nr);continue}
+  await say('Bitte sagen Sie ja, weiter oder Kategorie.')}return null}
+async function hnRun(c,my){const n=c.lines.length;await say('Gespräch Nummer '+c.nr+'. '+c.ti+'.');await say(c.intro);
+ let mine=0;for(let i=0;i<n&&HF.on&&HF.sess===my;i++){const L=c.lines[i];const sc=$('hfSc');if(sc)sc.textContent='Gespräch '+c.nr+' · Satz '+(i+1)+' von '+n;
+  if(HF.paused){await waitPaused();i--;continue}
+  if(L.who==='P'){await say(L.t,1,'P');continue}
+  mine++;let guard=0;
+  while(HF.on&&HF.sess===my&&guard++<4){await say(L.t,1,'A');if(!HF.on||HF.paused)break;await say('Wiederholen.');if(!HF.on||HF.paused)break;
+   const w=L.t.split(/\s+/).length;const t=await listen({silence:1200,max:w*650+2000,noSpeech:4500+w*250});if(HF.err){const e=HF.err;HF.err=null;await say(e);hfStop();return false}
+   const cm=(toks(t).length<=2&&overlap(t,L.t)<.5)?cmdOf(t):null;if(cm==='stop'){hfStop();return false}if(cm==='pause'){await hfPause();continue}if(cm==='repeat')continue;if(cm==='slow'){HF.rate=.8;continue}break}
+  if(HF.paused){await waitPaused();i--;continue}}
+ if(!HF.on||HF.sess!==my)return false;HN.last=c.nr;const k=hnKey(c),o=P.c[k];P.c[k]={b:1,due:0,e:0,t:Date.now(),n:((o&&o.n)||0)+1};addXp(2+mine);drawHF();
+ await say('Gespräch Nummer '+c.nr+' abgeschlossen. '+pick(['Sehr gut gemacht!','Ausgezeichnet!','Prima, das war flüssig.','Arnold hat mitgesprochen und ist begeistert.']));return true}
+async function hnStart(){audioInit();const m=hfMode();$('hf').classList.add('on');document.body.style.overflow='hidden';drawHF();
+ if(!m){hfStatus('Dieser Browser kann nicht zuhören.','');hfText('Bitte Chrome auf Android oder am PC verwenden.');return}
+ HF.on=true;HF.paused=false;HF.rate=1;HF.ok=0;HF.tot=0;wake();const my=++HF.sess;try{const v=synth.getVoices().filter(x=>/^de/i.test(x.lang));VOICE2=v.find(x=>x!==VOICE)||null}catch(e){}
+ await say('Willkommen bei Hören und Nachsprechen. Ich spiele Gespräche aus dem Berufsalltag vor. Wenn Sie an der Reihe sind, höre ich den Satz vor, sage „wiederholen“, und nach dem Signalton sprechen Sie nach. Mit „nochmal“ hören Sie Ihren Satz erneut.'+(m==='tap'?' Tippen Sie vor jedem Nachsprechen auf den Bildschirm.':''));
+ if(!await hnCategory(my))return;
+ let c=await hnOffer(my);
+ while(c&&HF.on&&HF.sess===my){await hnRun(c,my);if(!HF.on||HF.sess!==my)return;
+  let nextC=null;
+  for(let tries=0;tries<3&&HF.on&&HF.sess===my;tries++){
+   await say('Möchten Sie das nächste Gespräch, dieses noch einmal oder eine andere Kategorie? Sagen Sie: nächstes, noch einmal oder Kategorie.');
+   if(HF.paused){await waitPaused();tries--;continue}
+   const t=await listen({silence:1200,max:7000});const n=' '+nz(t)+' ',cm=cmdOf(t);
+   if(cm==='stop'){hfStop();return}if(cm==='pause'){await hfPause();tries--;continue}
+   if(/kategor/.test(n)){if(!await hnCategory(my))return;nextC=await hnOffer(my);break}
+   if(/noch einmal|nochmal|noch mal|wiederhol|gleiche|dieses/.test(n)){nextC=c;break}
+   if(!t||/naechst|weiter| ja | ok | okay | gut | los |neu|anderes|gerne/.test(n)){nextC=await hnOffer(my);break}
+  }
+  if(!nextC)nextC=await hnOffer(my);c=nextC}}
+$('goHN').onclick=()=>hnStart();
 
 if(!window.claude){const nd=nativeDic();if(nd)attachDic(nd)}
 home();
