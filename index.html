@@ -2936,16 +2936,9 @@ const HNCATS={kunde:{n:'Kunde',w:['kunde','kundin','kunden','privatkunde','priva
 function catOf(r){let best=null,bl=0;for(const c of cands(r)){const n=' '+nz(c)+' ';for(const k in HNCATS)for(const w of HNCATS[k].w){const hit=w.length>=6?n.includes(w):n.includes(' '+w+' ');if(hit&&w.length>bl){best=k;bl=w.length}}}
  if(best)return best;for(const c of cands(r))for(const k in HNCATS)for(const w of HNCATS[k].w)if(w.length>=5&&ngramHit(c,w,.85))return k;return null}
 const HN={cat:'alle',skip:[]};
-/* Lange Sätze in kurze Abschnitte zum Nachsprechen teilen (höchstens etwa 7 Wörter) */
-const HN_MAX=7,HN_BREAK=/^(und|oder|aber|sondern|weil|dass|damit|wenn|sofern|bevor|nachdem|obwohl|sodass|denn|da|als|ob|um|statt|ohne|bis|während|zumal)$/i,HN_PREP=/^(mit|für|auf|in|im|ins|an|am|bei|beim|nach|vor|über|unter|zum|zur|von|vom|aus|durch|gegen|seit|ab|wegen|laut|gemäß|innerhalb|außerhalb)$/i;
-const HN_NOEND=/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein|keine|keinen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|zwanzig|hundert|\d+|mit|für|auf|in|im|an|am|bei|zu|zum|zur|von|vom|neben|über|unter|nach|vor|bis|etwa|rund|sehr|so|ganz|mein|meine|unser|unsere|ihr|ihre|Ihr|Ihre|Ihren|Ihrem|Ihrer|diese|dieser|diesen|dieses|jede|jeden|jeder|alle|allen|mehrere|einige|beide)$/;
-function hnSplitWords(w){if(w.length<=HN_MAX)return[w];const mid=w.length/2;let best=-1,bs=1e9;
- for(let i=3;i<=w.length-3;i++){const x=w[i].replace(/[^\wäöüÄÖÜß]/g,'');let s=Math.abs(i-mid);if(HN_BREAK.test(x))s-=2.5;else if(HN_PREP.test(x))s-=1.5;else s+=1;if(/[,;:]$/.test(w[i-1]))s-=3;if(HN_NOEND.test(w[i-1].replace(/[^\wäöüÄÖÜß]/g,'')))s+=6;if(/^[a-zäöüß]/.test(w[i])&&/^(bis|und|oder)$/i.test(w[i])&&/^\d|zwei|drei|vier|fünf|sechs|acht|zehn/i.test(w[i-1]))s+=6;if(s<bs){bs=s;best=i}}
- if(best<0)best=Math.round(mid);return[...hnSplitWords(w.slice(0,best)),...hnSplitWords(w.slice(best))]}
-function hnChunks(t){const out=[];for(const s of t.split(/(?<=[.!?;:])\s+/)){let parts=s.split(/(?<=,)\s+/).map(p=>p.split(/\s+/));const m=[];
-  for(const p of parts){if(m.length&&(p.length<3||m[m.length-1].length<3)&&m[m.length-1].length+p.length<=HN_MAX)m[m.length-1]=m[m.length-1].concat(p);else m.push(p)}
-  for(const p of m)for(const q of hnSplitWords(p))out.push(q.join(' '))}
- const r=[];for(const c of out.filter(Boolean)){const pv=r[r.length-1];if(pv&&pv.split(' ').length===1&&/,$/.test(pv)&&c.split(' ').length<=HN_MAX)r[r.length-1]=pv+' '+c;else r.push(c)}return r}
+/* Abschnitte zum Nachsprechen: immer ganze Sätze (nie zerschnitten); kurze Sätze werden zusammengefasst, solange das Ganze höchstens 10 Wörter hat */
+const HN_MAX=10,wc=s=>s.split(/\s+/).filter(Boolean).length;
+function hnChunks(t){const out=[];for(const s of t.split(/(?<=[.!?;])\s+/).map(x=>x.trim()).filter(Boolean)){const pv=out[out.length-1];if(pv&&wc(pv)+wc(s)<=HN_MAX)out[out.length-1]=pv+' '+s;else out.push(s)}return out}
 const hnKey=c=>'K:'+c.nr;
 function hnPool(){return CONVS.filter(c=>HN.cat==='alle'||c.pa===HN.cat||c.th===HN.cat)}
 function hnPick(){let pool=hnPool().filter(c=>!HN.skip.includes(c.nr)&&c.nr!==HN.last);if(!pool.length){HN.skip=[];pool=hnPool().filter(c=>c.nr!==HN.last);if(!pool.length)pool=hnPool()}
